@@ -1272,8 +1272,8 @@ h2 em { font-style: italic; color: var(--accent-soft); }
    The gold medallion drawn by tools/seal.mjs replaces the radar. Its two SVG files are masks: the colour is a
    metallic gradient set by the theme (gold on dark, old gold on light). In the nav it sits in the middle of the
    page between the two pairs of links, like a luxury house's emblem; on tablets and phones, left of the name.
-   It grows in when a page opens and catches the light when pointed at. On the home page a large copy first
-   appears behind the headline and lands in the nav as you scroll (main.js, initSeal). */
+   It grows in when a page opens and catches the light when pointed at. (A large copy that flew from the home
+   page's headline to the nav was removed on 2026-12-02, at the founder's request.) */
 :root { --seal: 64px; --seal-fill: linear-gradient(135deg, #F4E4B4 0%, #C9A24B 34%, #F8EBC4 50%, #B8913A 68%, #E6CB86 100%); --seal-glow: rgba(212, 175, 90, .38); }
 :root[data-theme="light"] { --seal-fill: linear-gradient(135deg, #A47F2C 0%, #6E5216 36%, #B8913A 52%, #5E4512 70%, #9C7A30 100%); --seal-glow: rgba(140, 106, 34, .22); }
 @media (prefers-color-scheme: light) {
@@ -1301,7 +1301,7 @@ h2 em { font-style: italic; color: var(--accent-soft); }
 .nav-seal .seal-shine { -webkit-mask-image: url("../assets/img/seal-ring-bold.svg"), url("../assets/img/seal-core-bold.svg"); mask-image: url("../assets/img/seal-ring-bold.svg"), url("../assets/img/seal-core-bold.svg"); }
 @keyframes seal-in { from { transform: scale(.5) rotate(-30deg); opacity: 0; } to { transform: none; opacity: 1; } }
 
-/* In the nav: centred by its margins (not a transform), so main.js can read where it rests. */
+/* In the nav: centred in the middle of the page. */
 .nav .container { position: relative; }
 .nav-seal {
   position: absolute; left: 50%; top: 50%; z-index: 1; width: var(--seal); height: var(--seal);
@@ -1331,21 +1331,6 @@ h2 em { font-style: italic; color: var(--accent-soft); }
 /* The name's letters are painted through their text (.brand span): the seal's spans must not be. */
 .brand .brand-seal { background: none; animation: none; }
 .brand .brand-seal span { background: var(--seal-fill); -webkit-background-clip: border-box; background-clip: border-box; animation: none; }
-
-/* Home page: the large copy in the film, behind the words. main.js sizes and moves it while body has
-   .seal-flying, and fades the nav's copy in as it reaches the bar. */
-.hero-seal { display: none; position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; }
-.seal-flying .hero-seal { display: block; }
-.seal-flying .nav-seal { opacity: 0; }
-/* It grows in bright, then settles back behind the words as a faint engraving (--seal-a, set by main.js). */
-.hero-seal .seal-art { opacity: var(--seal-a, .55); animation: seal-grow 2.8s cubic-bezier(.16, 1, .3, 1) backwards; filter: drop-shadow(0 0 18px rgba(212, 175, 90, .3)); }
-.hero-seal .seal-shine { animation: seal-shine 1.8s 1.3s ease-in-out; }
-@keyframes seal-grow {
-  0% { transform: scale(.2) rotate(-120deg); opacity: 0; filter: blur(8px) drop-shadow(0 0 18px rgba(212, 175, 90, .3)); }
-  40% { opacity: 1; filter: blur(0) drop-shadow(0 0 30px rgba(212, 175, 90, .55)); }
-  68% { transform: none; opacity: 1; }
-  100% { transform: none; opacity: var(--seal-a, .55); filter: drop-shadow(0 0 18px rgba(212, 175, 90, .3)); }
-}
 
 /* ---------- Telegram buttons in Telegram blue (founder, 2026-11-27) ----------
    Everything else is gold; the buttons that open Telegram keep Telegram's own blue, so they read as "Telegram" at
