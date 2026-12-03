@@ -147,45 +147,83 @@
   </section>
   <span id="after-film"></span>
 
-  <!-- PRO ALERTS (founder, 2026-11-22: "the alerts are Pro's strong point, make them the first thing people notice").
-       An example alert arrives in a Telegram window: the notification slides in, the RADAR ALERT badge pulses gently
-       (never flashes), the text is typed. With animations off, everything is shown at once. Facts stay as they are:
-       two checks a day, Monday to Saturday, at most one alert a day, official and specialist sources. -->
-  <section class="section alert-live" id="alerts" aria-labelledby="alerts-title">
-    <div class="container alert-live-grid">
-      <div class="alert-live-copy" data-reveal>
-        <div class="eyebrow">Pro alerts</div>
-        <h2 id="alerts-title">Something major happens. Pro hears about it at the <em>next check</em>.</h2>
-        <p>Twice a day, at 7:30 AM and 5:30 PM New York time, Monday to Saturday, everything that came in is checked. If one event is major (from an official source, or confirmed by two outlets), it goes to the Pro channel with its sources. At most one alert a day; most days there is none.</p>
-        <p class="watch-strip" data-watch-strip><span class="watch-dot" aria-hidden="true"></span><span>Checked twice a day, Monday to Saturday · 3 sectors · Official and specialist sources · <b data-next-check>Next check: 7:30 AM or 5:30 PM New York time</b></span></p>
-        <a href="#plans" class="btn btn-primary btn-alert">Get the alerts — Go Pro</a>
+  <!-- WHAT ARRIVES (founder, 2026-12-02: the "Pro alerts" and "latest free issue" blocks made the page heavy; one short
+       section instead). Two Telegram windows side by side, each with its own button: the free Sunday issue (the latest
+       one really sent; main.js replaces it with the newest entry of data/issues.json) and a Pro alert (an example built
+       from real news, and it says so; main.js types it in when it comes into view). Facts unchanged: two checks a day,
+       Monday to Saturday, at most one alert a day, most days none. -->
+  <section class="section arrive" id="arrives" aria-labelledby="arrives-title">
+    <div class="container">
+      <div class="section-head center arrive-head" data-reveal>
+        <div class="eyebrow">What arrives</div>
+        <h2 id="arrives-title">Free every Sunday. Pro <em>when it matters</em>.</h2>
       </div>
-      <div class="alert-live-stage">
-        <div class="alert-radar" aria-hidden="true"></div>
-        <figure class="alert-window" data-alert-demo>
-          <span class="alert-example">Example</span>
-          <div class="tg-head">
-            <span class="tg-avatar" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" stroke="#A8C6E8" stroke-width="2"/><path d="M16 16L24 10" stroke="#A8C6E8" stroke-width="2" stroke-linecap="round"/></svg></span>
-            <span><b>Metals &amp; Machines Pro</b><small>private channel</small></span>
-          </div>
-          <div class="alert-notif" aria-hidden="true">
-            <span class="alert-badge"><span>RADAR</span> <span class="alert-word">ALERT</span></span>
-            <span class="alert-notif-text">Uranium · Cameco becomes exclusive buyer of Paducah's…</span>
-          </div>
-          <div class="alert-body">
-            <div class="tg-bubble">
-              <div class="tg-text">
-                <p>🟠 <b>RADAR <span class="alert-word">ALERT</span> — URANIUM</b><br><b>Cameco becomes exclusive buyer of Paducah's laser-enriched uranium</b><br><i>Important · Favorable development · Deal or capital raise · Official source</i></p>
-                <p data-type>📌 <b>What happened:</b> Global Laser Enrichment signed an offtake agreement making Cameco the exclusive buyer of all uranium products from its planned Paducah plant in Kentucky.</p>
-                <p data-type>📊 <b>Why it matters:</b> It locks in a buyer for a U.S. enrichment plant that still needs its NRC license; production isn't expected before 2030.</p>
-                <p data-type>👀 <b>What we're watching:</b> Cameco (CCJ), Silex Systems (SLX) and the NRC's safety evaluation report, expected in January 2027.</p>
-                <p>🔗 <b>Sources:</b> <span class="tg-link">world-nuclear-news.org</span> · <span class="tg-link">nrc.gov</span></p>
-                <span class="tg-time">7:30</span>
+      <div class="arrive-pair">
+        <article class="arrive-col" data-reveal>
+          <p class="arrive-tag">Free · every Sunday</p>
+          <h3>The week in 60 seconds</h3>
+          <p class="arrive-line">One line per sector, on Telegram or by email.</p>
+          <figure class="alert-window arrive-window" aria-label="The latest free issue as it appears in Telegram">
+            <div class="tg-head">
+              <span class="tg-avatar" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" stroke="#A8C6E8" stroke-width="2"/><path d="M16 16L24 10" stroke="#A8C6E8" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span><b>Metals &amp; Machines</b><small>channel</small></span>
+            </div>
+            <div class="tg-chat" data-latest-issue>
+              <span class="tg-day">Sunday, November 22</span>
+              <div class="tg-bubble">
+                <img src="assets/img/issues/2026-11-22.jpg" alt="Gas centrifuges used to enrich uranium" width="960" height="768" loading="lazy">
+                <div class="tg-text">
+                  <p><b>METALS &amp; MACHINES · WEEKLY #2</b><br><b>HALEU deal signed as defense funding shrinks</b></p>
+                  <p class="tg-rule">──────────────</p>
+                  <p><b>THE WEEK IN 60 SECONDS</b></p>
+                  <p>🟢 <b>Uranium</b> — Urenco and Blykalla signed a HALEU enrichment agreement for Blykalla's first SEALER reactor, with deliveries expected in the early 2030s.</p>
+                  <p>🟠 <b>Mining</b> — Zimbabwe will tax lithium concentrate exports on the value of the lithium sulphate it could produce, not the concentrate's selling price.</p>
+                  <p>🟣 <b>Defense &amp; AI</b> — Senate appropriators put nearly $9.4 billion for Golden Dome in a draft defense bill, well below the $17.5 billion request.</p>
+                  <p class="tg-quote"><b>Disclosure</b><br>The watchlist is built from the largest holdings of three reference ETFs…</p>
+                  <span class="tg-time">09:00</span>
+                </div>
               </div>
             </div>
+            <figcaption class="alert-caption" data-issue-note>Sent to the free channel on Sunday, November 22, 2026, exactly as shown.</figcaption>
+          </figure>
+          <div class="arrive-actions">
+            <a href="https://t.me/MetalsMachinesBot" data-bot-link class="btn btn-primary">Join free on Telegram</a>
+            <a href="archive.html" class="text-link">Past issues →</a>
           </div>
-          <figcaption class="alert-caption">Example built from real news of September 2026, the lead story of our sample issue. It was not sent to subscribers.</figcaption>
-        </figure>
+        </article>
+        <article class="arrive-col arrive-col--pro" data-reveal>
+          <p class="arrive-tag">Pro · alerts</p>
+          <h3>Major news, at the next check</h3>
+          <p class="arrive-line">Checked twice a day, Monday to Saturday. At most one alert a day; most days, none.</p>
+          <figure class="alert-window arrive-window" data-alert-demo>
+            <span class="alert-example">Example</span>
+            <div class="tg-head">
+              <span class="tg-avatar" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" stroke="#A8C6E8" stroke-width="2"/><path d="M16 16L24 10" stroke="#A8C6E8" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span><b>Metals &amp; Machines Pro</b><small>private channel</small></span>
+            </div>
+            <div class="alert-notif" aria-hidden="true">
+              <span class="alert-badge"><span>RADAR</span> <span class="alert-word">ALERT</span></span>
+              <span class="alert-notif-text">Uranium · Cameco becomes exclusive buyer of Paducah's…</span>
+            </div>
+            <div class="alert-body">
+              <div class="tg-bubble">
+                <div class="tg-text">
+                  <p>🟠 <b>RADAR <span class="alert-word">ALERT</span> — URANIUM</b><br><b>Cameco becomes exclusive buyer of Paducah's laser-enriched uranium</b><br><i>Important · Favorable development · Deal or capital raise · Official source</i></p>
+                  <p data-type>📌 <b>What happened:</b> Global Laser Enrichment signed an offtake agreement making Cameco the exclusive buyer of all uranium products from its planned Paducah plant in Kentucky.</p>
+                  <p data-type>📊 <b>Why it matters:</b> It locks in a buyer for a U.S. enrichment plant that still needs its NRC license; production isn't expected before 2030.</p>
+                  <p data-type>👀 <b>What we're watching:</b> Cameco (CCJ), Silex Systems (SLX) and the NRC's safety evaluation report, expected in January 2027.</p>
+                  <p>🔗 <b>Sources:</b> <span class="tg-link">world-nuclear-news.org</span> · <span class="tg-link">nrc.gov</span></p>
+                  <span class="tg-time">7:30</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="alert-caption">Example built from real news of September 2026, the lead story of our sample issue. It was not sent to subscribers.</figcaption>
+          </figure>
+          <div class="arrive-actions">
+            <a href="#plans" class="btn btn-primary btn-alert">Get the Pro version</a>
+            <p class="watch-strip arrive-watch" data-watch-strip><span class="watch-dot" aria-hidden="true"></span><span><b data-next-check>Next check: 7:30 AM or 5:30 PM New York time</b></span></p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -216,50 +254,6 @@
           <dd><a class="src-press" href="https://breakingdefense.com/" target="_blank" rel="noopener">Breaking Defense</a></dd>
         </div>
       </dl>
-    </div>
-  </section>
-
-  <!-- WHAT ARRIVES: the latest free issue really sent to the public channel, as it looks in Telegram (founder,
-       2026-11-16: a real issue, not a sample). The HTML below is the latest issue (22 November 2026), word for word;
-       main.js replaces it with the newest entry of data/issues.json when the file can be read. -->
-  <section class="section" id="arrives">
-    <div class="container arrives">
-      <div class="arrives-copy" data-reveal>
-        <div class="eyebrow">The latest free issue</div>
-        <h2>This is what <em>arrives</em>.</h2>
-        <p>One line per sector, bold headlines and the author's disclosure. Pro adds the deep dives with a link to every source, the watchlist, next week's calendar and the alerts.</p>
-        <p class="arrives-note" data-issue-note>Sent to the free channel on Sunday, November 22, 2026, exactly as shown.</p>
-        <div class="arrives-links">
-          <a href="archive.html" class="btn btn-ghost">See past issues →</a>
-          <a href="sample-brief.html" class="text-link">What a full Pro issue looks like →</a>
-        </div>
-      </div>
-      <div class="tg-stage" aria-label="The latest free issue as it appears in Telegram">
-        <div class="tg-phone" data-tilt>
-          <div class="tg-screen">
-            <div class="tg-head">
-              <span class="tg-avatar" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" stroke="#A8C6E8" stroke-width="2"/><path d="M16 16L24 10" stroke="#A8C6E8" stroke-width="2" stroke-linecap="round"/></svg></span>
-              <span><b>Metals &amp; Machines</b><small>channel</small></span>
-            </div>
-            <div class="tg-chat" data-latest-issue>
-              <span class="tg-day">Sunday, November 22</span>
-              <div class="tg-bubble">
-                <img src="assets/img/issues/2026-11-22.jpg" alt="Gas centrifuges used to enrich uranium" width="960" height="768" loading="lazy">
-                <div class="tg-text">
-                  <p><b>METALS &amp; MACHINES · WEEKLY #2</b><br><b>HALEU deal signed as defense funding shrinks</b></p>
-                  <p class="tg-rule">──────────────</p>
-                  <p><b>THE WEEK IN 60 SECONDS</b></p>
-                  <p>🟢 <b>Uranium</b> — Urenco and Blykalla signed a HALEU enrichment agreement for Blykalla's first SEALER reactor, with deliveries expected in the early 2030s.</p>
-                  <p>🟠 <b>Mining</b> — Zimbabwe will tax lithium concentrate exports on the value of the lithium sulphate it could produce, not the concentrate's selling price.</p>
-                  <p>🟣 <b>Defense &amp; AI</b> — Senate appropriators put nearly $9.4 billion for Golden Dome in a draft defense bill, well below the $17.5 billion request.</p>
-                  <p class="tg-quote"><b>Disclosure</b><br>The watchlist is built from the largest holdings of three reference ETFs…</p>
-                  <span class="tg-time">09:00</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
