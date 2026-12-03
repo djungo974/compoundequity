@@ -2,6 +2,90 @@
   "note": "Every issue really sent, newest first. The free part (title, photo, lines, Pro teaser) is copied word for word from what the Issue Desk sent to the public channel. \"page\" holds only a preview of the Pro part, taken from the Pro messages by tools/issue-from-sent.mjs: each deep dive's heading, the first two sentences of \"What happened\" and its sources, plus counts of what stays locked. Nothing here is a sample. The home page shows the first entry; archive.html lists them all; tools/build-issue-pages.mjs writes issues/<slug>.html.",
   "issues": [
     {
+      "no": 3,
+      "date": "2026-11-29",
+      "time": "09:00",
+      "title": "Cyber incident halts Lance; Congo bans cobalt exports again",
+      "lines": [
+        {
+          "sector": "Uranium",
+          "mark": "🟢",
+          "text": "Peninsula Energy suspended operations at its Lance in-situ leach uranium project after a cybersecurity incident hit plant and wellfield control systems."
+        },
+        {
+          "sector": "Mining",
+          "mark": "🟠",
+          "text": "The Democratic Republic of Congo will suspend all cobalt exports from November 30 until further notice, and China cobalt futures rose to a three-month high."
+        },
+        {
+          "sector": "Defense & AI",
+          "mark": "🟣",
+          "text": "BAE Systems Hägglunds signed contracts totaling $6 billion with five NATO nations for more than 400 CV90 infantry fighting vehicles."
+        }
+      ],
+      "pro": "This week's Pro deep dives cover the Lance shutdown and its production guidance question, the Congo cobalt ban and its market effect, and the CV90 order's delivery timeline.",
+      "page": {
+        "slug": "weekly-3",
+        "legend": "🔴 major · 🟠 important · 🟡 worth knowing · ⚪ background",
+        "deepDives": [
+          {
+            "marks": "🟠 ⚛️",
+            "sector": "Uranium",
+            "title": "Cyber incident shuts Lance uranium operations",
+            "excerpt": "Peninsula Energy's wholly-owned subsidiary Strata Energy identified a cybersecurity incident affecting the plant and wellfield operating and control systems at Lance on the morning of 20 November, Peninsula said in an ASX announcement on 25 November. The company shut down operations and isolated affected systems.",
+            "more": true,
+            "sources": [
+              {
+                "title": "Lance operations suspended after cybersecurity incident",
+                "url": "https://www.world-nuclear-news.org/articles/lance-operations-suspended-after-cybersecurity-incident"
+              }
+            ]
+          },
+          {
+            "marks": "🔴 ⛏️",
+            "sector": "Mining",
+            "title": "Congo bans cobalt exports again from November 30",
+            "excerpt": "The Democratic Republic of Congo, the top cobalt producer, will suspend all cobalt exports from November 30 until further notice, its strategic minerals regulator said on Monday. The regulator, known by its French acronym ARECOMS, said the decision is intended \"to address the oversupply in the international market and to promote a sustainable rebalancing of the market.\" China's cobalt futures surged on Tuesday to their highest level in more than three months after the ban, on concerns over global supply of the battery metal.",
+            "more": true,
+            "sources": [
+              {
+                "title": "China cobalt prices surge to three-month high as Congo bans exports",
+                "url": "https://www.miningweekly.com/article/china-cobalt-prices-surge-to-three-month-high-as-congo-bans-exports-2026-11-24"
+              },
+              {
+                "title": "Top cobalt producer Congo will ban exports again as prices slide",
+                "url": "https://www.miningweekly.com/article/top-cobalt-producer-congo-will-ban-exports-again-as-prices-slide-2026-11-23"
+              }
+            ]
+          },
+          {
+            "marks": "🟠 🛡️",
+            "sector": "Defense & AI",
+            "title": "Five NATO nations sign $6 billion CV90 order",
+            "excerpt": "BAE Systems Hägglunds landed contracts totaling $6 billion (€5.5 billion) to supply more than 400 CV90 infantry fighting vehicles in a joint procurement by Finland, Lithuania, the Netherlands, Norway and Sweden. The vehicle is the CV9035 MkIV, called the Nordic Edition.",
+            "more": true,
+            "sources": [
+              {
+                "title": "BAE Hägglunds lands record $6B deal for 400+ CV90s from five NATO nations",
+                "url": "https://breakingdefense.com/2026/11/bae-hagglunds-lands-record-6b-deal-for-400-cv90s-from-five-nato-nations/"
+              }
+            ]
+          }
+        ],
+        "locked": {
+          "analysis": 3,
+          "watchlist": 12,
+          "calendar": 1,
+          "oneThingToRead": true
+        },
+        "disclosure": [
+          "The watchlist is built from the largest holdings of three reference ETFs: the VanEck Uranium and Nuclear ETF (NLR), the Sprott Critical Materials ETF (SETM) and the Global X Defense Tech ETF (SHLD). The author holds European-listed ETFs in these three sectors and may therefore indirectly own some of the companies mentioned; see our Disclosure policy. This issue mentions Lockheed Martin, among the largest holdings of SHLD.",
+          "Sources: official publications (U.S. government agencies, regulators, the IAEA) and the specialist press, never social media. Every item links to its source, and software checks each figure and quote against it.",
+          "Metals & Machines publishes general research for informational purposes only. This is not personalized investment advice. Do your own research and consult a licensed advisor before making investment decisions."
+        ]
+      }
+    },
+    {
       "no": 2,
       "date": "2026-11-22",
       "time": "09:00",
