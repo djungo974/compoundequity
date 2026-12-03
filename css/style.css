@@ -136,9 +136,9 @@
 .switch--theme .switch-state { display: none; }
 .switch[aria-checked="true"] .i-pause, .switch[aria-checked="false"] .i-play { display: none; }
 .nav .brand span, .nav-links a { white-space: nowrap; }
-/* Tablets: the page links move into the menu a little earlier than on phones, so the centred links never touch
-   the name or the button. ("header.nav": this comes before the nav's own rules in this file and must win.) */
-@media (max-width: 960px) { header.nav .nav-links { display: none; } header.nav .nav-burger { display: flex; } }
+/* Laptops and tablets: the page links move into the menu below 1260 px, so the links on each side of the logo never
+   touch the switches or the button. ("header.nav": this comes before the nav's own rules in this file and must win.) */
+@media (max-width: 1259px) { header.nav .nav-links { display: none; } header.nav .nav-burger { display: flex; } }
 
 /* Animations off (the nav's switch, or the system setting "reduce motion" when the visitor has not chosen):
    nothing animates, nothing slides, and what would have appeared while scrolling is simply there. main.js stops
@@ -216,10 +216,6 @@ button { font-family: var(--font-body); cursor: pointer; }
 .nav .nav-links { grid-area: links; justify-self: center; }
 .nav .nav-right { grid-area: right; justify-self: end; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
-.brand svg { width: 28px; height: 28px; flex: none; }
-.brand .ring { stroke: var(--accent); }
-.brand .sweep { stroke: var(--accent-soft); }
-.brand .blip { fill: var(--accent-soft); }
 
 .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
 .nav-links a {
@@ -441,14 +437,14 @@ section { position: relative; }
 .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
 .plan { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 34px 30px; display: flex; flex-direction: column; position: relative; }
 .plan.featured { border-color: rgba(127,169,216,.6); box-shadow: 0 0 0 1px rgba(127,169,216,.25), 0 40px 80px -40px rgba(127,169,216,.35); }
-/* Gold "2 months free" badge on the annual plan, with a slow light sweep (still for visitors who reduce motion). */
+/* Copper "2 months free" badge on the annual plan, with a slow light sweep (still for visitors who reduce motion). */
 .plan-badge {
   position: absolute; top: 20px; right: 20px; overflow: hidden; isolation: isolate;
   font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px;
-  color: #3B2A06; text-shadow: 0 1px 0 rgba(255, 244, 214, .5);
-  background: linear-gradient(135deg, #FBE7A6 0%, #E7BC57 38%, #C8962B 62%, #F3D785 100%);
-  border: 1px solid rgba(255, 236, 180, .65);
-  box-shadow: 0 6px 18px -6px rgba(214, 164, 55, .65), inset 0 1px 0 rgba(255, 250, 230, .7);
+  color: #3B1C06; text-shadow: 0 1px 0 rgba(255, 232, 210, .5);
+  background: linear-gradient(135deg, #FFD9B3 0%, #F0AE6A 38%, #D0803F 62%, #F5BC80 100%);
+  border: 1px solid rgba(255, 220, 186, .65);
+  box-shadow: 0 6px 18px -6px rgba(200, 116, 58, .65), inset 0 1px 0 rgba(255, 244, 232, .7);
 }
 .plan-badge::after {
   content: ""; position: absolute; z-index: -1; top: -30%; bottom: -30%; left: -70%; width: 50%; pointer-events: none;
@@ -768,11 +764,11 @@ html { scrollbar-width: thin; scrollbar-color: var(--line-strong) var(--bg); }
   background-image: radial-gradient(380px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%);
 }
 
-/* ---------- Gold beam around the annual plan ---------- */
+/* ---------- Copper beam around the annual plan ---------- */
 @property --beam-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .plan.featured::after {
   content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
-  background: conic-gradient(from var(--beam-angle), transparent 0 70%, rgba(243, 215, 133, .15) 74%, #F3D785 86%, #C8962B 93%, transparent 100%);
+  background: conic-gradient(from var(--beam-angle), transparent 0 70%, rgba(245, 188, 128, .15) 74%, #F5BC80 86%, #C8743A 93%, transparent 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   animation: beam-spin 6s linear infinite;
@@ -889,32 +885,6 @@ html { scrollbar-width: thin; scrollbar-color: var(--line-strong) var(--bg); }
   .circuit-step { opacity: 1; transform: none; transition: none; }
 }
 
-/* ---------- Site name "glow up" (after 21st.dev's Shimmer Text / Gradient Text) ----------
-   Bigger name in the nav; a light sweeps across the letters every 7 s; the radar sweep in the logo turns
-   (8 s a turn) and the blip lights up as the sweep passes it. Everything stops for visitors who reduce motion. */
-.nav .brand { font-size: 23px; gap: 12px; }
-.nav .brand svg { width: 34px; height: 34px; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent)); transition: filter .4s var(--ease); }
-.nav .brand:hover svg { filter: drop-shadow(0 0 11px color-mix(in srgb, var(--accent) 80%, transparent)); }
-.brand span {
-  background: linear-gradient(100deg, var(--text) 0%, var(--text) 38%, var(--accent-soft) 50%, var(--text) 62%, var(--text) 100%);
-  background-size: 300% 100%; background-position: 100% 0;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: brand-shimmer 7s ease-in-out infinite;
-}
-@keyframes brand-shimmer { 0%, 55% { background-position: 100% 0; } 85%, 100% { background-position: 0% 0; } }
-.brand .sweep { transform-box: view-box; transform-origin: 16px 16px; animation: radar-sweep 8s linear infinite; }
-@keyframes radar-sweep { to { transform: rotate(360deg); } }
-/* The blip sits about 75 degrees after the sweep's starting angle: it flashes when the sweep reaches it. */
-.brand .blip { animation: radar-blip 8s linear infinite; }
-@keyframes radar-blip { 0%, 18% { opacity: .3; } 21% { opacity: 1; } 60%, 100% { opacity: .3; } }
-@media (max-width: 600px) {
-  .nav .brand { font-size: 20px; gap: 10px; }
-  .nav .brand svg { width: 30px; height: 30px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .brand span, .brand .sweep, .brand .blip { animation: none; }
-}
-
 /* ---------- Hero: a film that plays as you scroll (founder, 2026-11-11, after a "video to website" demo) ----------
    Three public-domain clips cut into frames (assets/film/<act>/f001.webp …). main.js adds .is-film on desktop: the
    section becomes 430vh tall, its inside sticks to the screen, and the scroll position picks the frame drawn on the
@@ -949,7 +919,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--line-strong) var(--bg); }
 /* The headline's second half in italics, steel blue melting into gold (founder, 2026-11-26). */
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .film-copy h1 em {
-    background: linear-gradient(100deg, #E6F0FA 0%, #A8C6E8 42%, #F2B84B 100%);
+    background: linear-gradient(100deg, #E6F0FA 0%, #A8C6E8 42%, #F0AE6A 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
     text-shadow: none; filter: drop-shadow(0 2px 16px rgba(0, 0, 0, .55));
   }
@@ -985,9 +955,9 @@ h2 em { font-style: italic; color: var(--accent-soft); }
 .film-beat.is-on .film-word { opacity: 1; filter: none; transform: none; }
 .film-beat p, .film-beat small { opacity: 0; transform: translateY(10px); transition: opacity .6s ease .45s, transform .7s var(--ease) .45s; }
 .film-beat.is-on p, .film-beat.is-on small { opacity: 1; transform: none; }
-/* Each act in its own colour (gold metals, green uranium, taupe grey defense, founder 2026-11-26): the number, the
+/* Each act in its own colour (copper metals, green uranium, taupe grey defense; founder 2026-11-26, copper 2026-12-03): the number, the
    key words of the title in italics, with a soft glow, and the key words of the sentence. */
-.film-beat--metals { --sector-c: #F2B84B; }
+.film-beat--metals { --sector-c: #F0AE6A; }
 .film-beat--energy { --sector-c: #C6E37A; }
 .film-beat--machines { --sector-c: #C8BCB0; }
 .film-beat .film-kicker { color: var(--sector-c, var(--text-soft)); }
@@ -1214,27 +1184,27 @@ h2 em { font-style: italic; color: var(--accent-soft); }
 .alert-window .typing::after { content: "▍"; margin-left: 1px; color: #6AB3F3; animation: caret 1s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
 
-/* ---------- Gold and silver (founder, 2026-11-26) ----------
-   The site's main colour moves from steel blue to gold, with silver for lines and quiet controls: the same tokens
-   with new values, in both themes and in the dark photo areas. In the light theme the gold is darker so text and
-   buttons keep at least 4.5:1 contrast. Remove this block to go back to steel blue. */
+/* ---------- Copper and silver (founder, 2026-12-03, with the new logo; gold from 2026-11-26) ----------
+   The site's main colour is the logo's copper, with silver for lines and quiet controls: the same tokens with new
+   values, in both themes and in the dark photo areas. In the light theme the copper is deeper so text and buttons
+   keep at least 4.5:1 contrast. */
 :root {
-  --accent: #D4AF5A; --accent-deep: #B8913A; --accent-soft: #E6CB86; --accent-tint: rgba(212, 175, 90, 0.12);
-  --on-accent: #17120A; --accent-glow: rgba(212, 175, 90, 0.55); --silver: #C7CDD3; --line-strong: rgba(214, 220, 226, 0.22);
+  --accent: #E39A5C; --accent-deep: #C8743A; --accent-soft: #F0AE6A; --accent-tint: rgba(227, 154, 92, 0.12);
+  --on-accent: #1A0E05; --accent-glow: rgba(227, 154, 92, 0.55); --silver: #C7CDD3; --line-strong: rgba(214, 220, 226, 0.22);
 }
 :root[data-theme="light"] {
-  --accent: #8C6A22; --accent-deep: #735516; --accent-soft: #7A5A17; --accent-tint: rgba(140, 106, 34, 0.10);
-  --on-accent: #FFFFFF; --accent-glow: rgba(140, 106, 34, 0.30); --silver: #6B7178; --line-strong: rgba(20, 24, 28, 0.18);
+  --accent: #9A4E1C; --accent-deep: #7F3F15; --accent-soft: #8A4519; --accent-tint: rgba(154, 78, 28, 0.10);
+  --on-accent: #FFFFFF; --accent-glow: rgba(154, 78, 28, 0.30); --silver: #6B7178; --line-strong: rgba(20, 24, 28, 0.18);
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --accent: #8C6A22; --accent-deep: #735516; --accent-soft: #7A5A17; --accent-tint: rgba(140, 106, 34, 0.10);
-    --on-accent: #FFFFFF; --accent-glow: rgba(140, 106, 34, 0.30); --silver: #6B7178; --line-strong: rgba(20, 24, 28, 0.18);
+  --accent: #9A4E1C; --accent-deep: #7F3F15; --accent-soft: #8A4519; --accent-tint: rgba(154, 78, 28, 0.10);
+  --on-accent: #FFFFFF; --accent-glow: rgba(154, 78, 28, 0.30); --silver: #6B7178; --line-strong: rgba(20, 24, 28, 0.18);
   }
 }
 .hero-carousel, .sector-banner, .hero-film, .film-on .nav, .section-photo {
-  --accent: #D4AF5A; --accent-deep: #B8913A; --accent-soft: #E6CB86; --accent-tint: rgba(212, 175, 90, 0.12);
-  --on-accent: #17120A; --accent-glow: rgba(212, 175, 90, 0.55); --silver: #C7CDD3; --line-strong: rgba(214, 220, 226, 0.22);
+  --accent: #E39A5C; --accent-deep: #C8743A; --accent-soft: #F0AE6A; --accent-tint: rgba(227, 154, 92, 0.12);
+  --on-accent: #1A0E05; --accent-glow: rgba(227, 154, 92, 0.55); --silver: #C7CDD3; --line-strong: rgba(214, 220, 226, 0.22);
 }
 /* Places that had the blue written out. */
 .sample-banner { border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
@@ -1242,79 +1212,66 @@ h2 em { font-style: italic; color: var(--accent-soft); }
 .cta-band { background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 55%), var(--surface); }
 .section-photo .cta-band { background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 55%), rgba(20, 26, 31, 0.72); }
 .page-hero-glow { background: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%); }
-/* The switches: the steel track turns gold when on. */
-.switch[aria-checked="true"] .switch-track { background: linear-gradient(180deg, #5A4618, #9C7A30 60%, #C9A24B); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .55), 0 0 8px rgba(212, 175, 90, .32); }
-/* Over the film: the email button in silver, the headline's italics from silver to gold. */
+/* The switches: the steel track turns copper when on. */
+.switch[aria-checked="true"] .switch-track { background: linear-gradient(180deg, #5A2E12, #9A4E1C 60%, #C8743A); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .55), 0 0 8px rgba(227, 154, 92, .32); }
+/* Over the film: the email button in silver, the headline's italics from silver to copper. */
 .film-copy .email-toggle { border-color: rgba(199, 205, 211, .6); }
 .film-copy .email-toggle .email-ico { color: #C7CDD3; }
 .film-copy .email-toggle:hover { border-color: #E3E7EB; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 14px 28px -10px rgba(0, 0, 0, .85), 0 0 0 3px rgba(199, 205, 211, .16); }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .film-copy h1 em { background: linear-gradient(100deg, #F4F6F8 0%, #C7CDD3 40%, #E6CB86 72%, #D4AF5A 100%); -webkit-background-clip: text; background-clip: text; }
+  .film-copy h1 em { background: linear-gradient(100deg, #F4F6F8 0%, #C7CDD3 38%, #F5BC80 70%, #E39A5C 100%); -webkit-background-clip: text; background-clip: text; }
 }
 
-/* ---------- The seal (founder, 2026-11-27) ----------
-   The gold medallion drawn by tools/seal.mjs replaces the radar. Its two SVG files are masks: the colour is a
-   metallic gradient set by the theme (gold on dark, old gold on light). In the nav it sits in the middle of the
-   page between the two pairs of links, like a luxury house's emblem; on tablets and phones, left of the name.
-   It grows in when a page opens and catches the light when pointed at. (A large copy that flew from the home
-   page's headline to the nav was removed on 2026-12-02, at the founder's request.) */
-:root { --seal: 64px; --seal-fill: linear-gradient(135deg, #F4E4B4 0%, #C9A24B 34%, #F8EBC4 50%, #B8913A 68%, #E6CB86 100%); --seal-glow: rgba(212, 175, 90, .38); }
-:root[data-theme="light"] { --seal-fill: linear-gradient(135deg, #A47F2C 0%, #6E5216 36%, #B8913A 52%, #5E4512 70%, #9C7A30 100%); --seal-glow: rgba(140, 106, 34, .22); }
+/* ---------- The logo (founder, 2026-12-03) ----------
+   A steel nut holding three copper ingots that rise like a chart, and the name in tall condensed capitals (Oswald,
+   drawn as paths in assets/img/logo-*.svg; sources and previews in docs/brand/logo-ecrou). It replaces the gold
+   "M&M" seal, which recalled a brand of sweets. As the founder's brief asks, the header is dark (#11161D) in both
+   themes, so it always shows the light-on-dark logo; over the home page's film it stays clear until the page
+   scrolls. The logo sits in the middle of the page between the two pairs of links; on phones, at the left. */
+.nav {
+  --text: #EEF2F5; --text-soft: #BCB6AE; --text-faint: #8D877F;
+  --line: rgba(220, 230, 240, 0.09); --hover-tint: rgba(220, 230, 240, 0.07);
+  --accent: #E39A5C; --accent-deep: #C8743A; --accent-soft: #F0AE6A; --accent-tint: rgba(227, 154, 92, 0.12);
+  --on-accent: #1A0E05; --accent-glow: rgba(227, 154, 92, 0.55); --silver: #C7CDD3; --line-strong: rgba(214, 220, 226, 0.22);
+  --nav-bg: rgba(17, 22, 29, 0.92);
+  color: var(--text); background: #11161D; border-bottom-color: rgba(220, 230, 240, 0.07);
+}
+.film-on .nav:not(.is-scrolled) { background: transparent; border-bottom-color: transparent; }
+:root { --logo-w: 250px; }
+.nav.is-scrolled { --logo-w: 210px; }
+/* Five columns: switches | links | logo | links | button. The two outer columns are equal, and so are the two link
+   columns (each at least as wide as the longer pair), so the logo is exactly in the middle of the page and the links
+   hug it at the same distance on both sides. */
+.nav .container {
+  max-width: 1440px; column-gap: 24px;
+  grid-template-columns: 1fr minmax(max-content, 200px) auto minmax(max-content, 200px) 1fr;
+  grid-template-areas: "switches links-l brand links-r right";
+}
+.nav .nav-logo { grid-area: brand; justify-self: center; width: var(--logo-w); transition: width .4s var(--ease), filter .4s var(--ease); }
+.nav-logo img, .footer-logo img { display: block; width: 100%; height: auto; }
+.nav .nav-logo:hover { filter: drop-shadow(0 0 10px rgba(227, 154, 92, .35)); }
+.nav .nav-links--left { grid-area: links-l; justify-self: end; }
+.nav .nav-links--right { grid-area: links-r; justify-self: start; }
+.nav .nav-links a { padding: 8px 10px; }
+/* Below 1260 px the links are in the menu: switches | logo | button and menu, the logo still in the middle. */
+@media (max-width: 1259px) {
+  .nav .container { grid-template-columns: 1fr auto 1fr; grid-template-areas: "switches brand right"; }
+}
+/* Phones and small tablets: the logo at the left with the switches under it, the menu button at the right. */
+@media (max-width: 860px) {
+  .nav .container { grid-template-columns: 1fr auto; grid-template-areas: "brand right" "switches right"; row-gap: 6px; }
+  .nav .nav-logo { justify-self: start; width: 196px; }
+  .nav.is-scrolled .nav-logo { width: 168px; }
+}
+/* In the footer: the version for the page's theme. */
+.footer-logo { width: 220px; }
+.footer-logo .logo-on-light { display: none; }
+:root[data-theme="light"] .footer-logo .logo-on-dark { display: none; }
+:root[data-theme="light"] .footer-logo .logo-on-light { display: block; }
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) { --seal-fill: linear-gradient(135deg, #A47F2C 0%, #6E5216 36%, #B8913A 52%, #5E4512 70%, #9C7A30 100%); --seal-glow: rgba(140, 106, 34, .22); }
+  :root:not([data-theme="dark"]) .footer-logo .logo-on-dark { display: none; }
+  :root:not([data-theme="dark"]) .footer-logo .logo-on-light { display: block; }
 }
-.hero-carousel, .sector-banner, .hero-film, .film-on .nav, .section-photo { --seal-fill: linear-gradient(135deg, #F4E4B4 0%, #C9A24B 34%, #F8EBC4 50%, #B8913A 68%, #E6CB86 100%); --seal-glow: rgba(212, 175, 90, .38); }
-.nav.is-scrolled { --seal: 54px; }
-
-.seal-art { position: absolute; inset: 0; filter: drop-shadow(0 0 5px var(--seal-glow)); }
-.seal-ring, .seal-core, .seal-shine {
-  position: absolute; inset: 0; background: var(--seal-fill);
-  -webkit-mask: url("../assets/img/seal-ring.svg") center / contain no-repeat; mask: url("../assets/img/seal-ring.svg") center / contain no-repeat;
-}
-.seal-ring { transform: rotate(var(--seal-turn, 0deg)); opacity: var(--seal-ring-a, 1); }
-.seal-core { -webkit-mask-image: url("../assets/img/seal-core.svg"); mask-image: url("../assets/img/seal-core.svg"); opacity: var(--seal-core-a, 1); }
-.seal-shine {
-  -webkit-mask-image: url("../assets/img/seal-ring.svg"), url("../assets/img/seal-core.svg"); mask-image: url("../assets/img/seal-ring.svg"), url("../assets/img/seal-core.svg");
-  background: linear-gradient(115deg, transparent 40%, rgba(255, 250, 235, .95) 50%, transparent 60%) 100% 0 / 300% 100% no-repeat; opacity: 0;
-}
-@keyframes seal-shine { from { background-position: 100% 0; opacity: 1; } to { background-position: 0% 0; opacity: 1; } }
-@keyframes seal-shine-again { from { background-position: 100% 0; opacity: 1; } to { background-position: 0% 0; opacity: 1; } }
-/* Small sizes use the heavier drawing (seal-*-bold.svg), so the lines hold at 40 to 64 pixels. */
-.nav-seal .seal-ring, .brand-seal .seal-ring { -webkit-mask-image: url("../assets/img/seal-ring-bold.svg"); mask-image: url("../assets/img/seal-ring-bold.svg"); }
-.nav-seal .seal-core, .brand-seal .seal-core { -webkit-mask-image: url("../assets/img/seal-core-bold.svg"); mask-image: url("../assets/img/seal-core-bold.svg"); }
-.nav-seal .seal-shine { -webkit-mask-image: url("../assets/img/seal-ring-bold.svg"), url("../assets/img/seal-core-bold.svg"); mask-image: url("../assets/img/seal-ring-bold.svg"), url("../assets/img/seal-core-bold.svg"); }
-@keyframes seal-in { from { transform: scale(.5) rotate(-30deg); opacity: 0; } to { transform: none; opacity: 1; } }
-
-/* In the nav: centred in the middle of the page. */
-.nav .container { position: relative; }
-.nav-seal {
-  position: absolute; left: 50%; top: 50%; z-index: 1; width: var(--seal); height: var(--seal);
-  margin: calc(var(--seal) / -2) 0 0 calc(var(--seal) / -2);
-  transition: width .4s var(--ease), height .4s var(--ease), margin .4s var(--ease);
-}
-.nav-seal .seal-art { animation: seal-in .9s var(--ease) backwards; transition: transform .5s var(--ease); }
-.nav-seal .seal-shine { animation: seal-shine 1.3s .5s ease-in-out; }
-.nav-seal:hover .seal-art { transform: scale(1.07); }
-.nav-seal:hover .seal-shine { animation: seal-shine-again 1.1s ease-in-out; }
-/* The four links make room for it: two equal columns on each side of a gap as wide as the seal. */
-.nav .nav-links {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) calc(var(--seal) + 40px) repeat(2, minmax(0, 1fr));
-  justify-items: center; gap: 0; width: clamp(470px, calc(100vw - 500px), 600px);
-}
-@media (max-width: 1100px) { .nav-links a { padding: 8px 10px; font-size: 13.5px; } }
-/* Tablets and phones: the links are in the menu; the seal stands left of the name and the switches. */
-@media (max-width: 960px) {
-  .nav-seal { left: 40px; margin-left: 0; }
-  .nav .brand, .nav .nav-switches { margin-left: calc(var(--seal) + 12px); }
-}
-@media (max-width: 860px) { .nav-seal { left: 20px; } :root { --seal: 52px; } .nav.is-scrolled { --seal: 46px; } }
-@media (max-width: 600px) { .nav-seal { left: 18px; } }
-
-/* In the footer, beside the name. */
-.brand-seal { position: relative; flex: none; width: 44px; height: 44px; filter: drop-shadow(0 0 4px var(--seal-glow)); }
-/* The name's letters are painted through their text (.brand span): the seal's spans must not be. */
-.brand .brand-seal { background: none; animation: none; }
-.brand .brand-seal span { background: var(--seal-fill); -webkit-background-clip: border-box; background-clip: border-box; animation: none; }
 
 /* ---------- Telegram buttons in Telegram blue (founder, 2026-11-27) ----------
    Everything else is gold; the buttons that open Telegram keep Telegram's own blue, so they read as "Telegram" at
@@ -1333,45 +1290,45 @@ h2 em { font-style: italic; color: var(--accent-soft); }
   70%, 100% { box-shadow: 0 10px 30px -10px rgba(42, 171, 238, .55), 0 0 20px -6px rgba(42, 171, 238, .5), 0 0 0 14px rgba(42, 171, 238, 0), inset 0 1px 0 rgba(255, 255, 255, .35); }
 }
 
-/* ---------- "Get the alerts — Go Pro": gold glow and shine (founder, 2026-12-02) ----------
-   A polished-gold face whose light drifts, a bright sweep across it every few seconds, a gold line running round
-   its edge and a halo that breathes. All slow: nothing flashes. Dark text on the gold keeps more than 7:1 contrast
+/* ---------- "Get the Pro version": copper glow and shine (founder, 2026-12-02 in gold; copper since 2026-12-03) ----------
+   A polished-copper face whose light drifts, a bright sweep across it every few seconds, a copper line running round
+   its edge and a halo that breathes. All slow: nothing flashes. Dark text on the copper keeps more than 5:1 contrast
    in both themes. Motion stops with the switch or "reduce motion"; the glow itself stays. */
 .btn-alert {
   position: relative; isolation: isolate;
-  background: linear-gradient(110deg, #B8913A 0%, #E6CB86 24%, #F8EBC4 40%, #D4AF5A 58%, #F3D785 76%, #B8913A 100%) 0 0 / 240% 100%;
-  color: #17120A; border-color: transparent;
-  box-shadow: 0 0 0 1px rgba(243, 215, 133, .5), 0 10px 30px -10px rgba(212, 175, 90, .75), 0 0 28px -4px rgba(212, 175, 90, .6), inset 0 1px 0 rgba(255, 255, 255, .5);
-  animation: gold-flow 7s ease-in-out infinite, gold-breathe 3.4s ease-in-out infinite;
+  background: linear-gradient(110deg, #C8743A 0%, #F0AE6A 24%, #FFD9B3 40%, #E39A5C 58%, #F5BC80 76%, #C8743A 100%) 0 0 / 240% 100%;
+  color: #1A0E05; border-color: transparent;
+  box-shadow: 0 0 0 1px rgba(245, 188, 128, .5), 0 10px 30px -10px rgba(227, 154, 92, .75), 0 0 28px -4px rgba(227, 154, 92, .6), inset 0 1px 0 rgba(255, 255, 255, .5);
+  animation: copper-flow 7s ease-in-out infinite, copper-breathe 3.4s ease-in-out infinite;
 }
 /* The sweep of light, clipped to the pill by its own rounded corners. */
 .btn-alert::after {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
   background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .75) 50%, transparent 62%) no-repeat;
   background-size: 260% 100%; background-position: 160% 0;
-  animation: gold-sweep 4.2s ease-in-out infinite;
+  animation: copper-sweep 4.2s ease-in-out infinite;
 }
-/* The gold line running round the edge (the same beam as round the annual plan). */
+/* The copper line running round the edge (the same beam as round the annual plan). */
 .btn-alert::before {
   content: ""; position: absolute; inset: -3px; z-index: -1; border-radius: inherit; padding: 1.5px; pointer-events: none;
-  background: conic-gradient(from var(--beam-angle), transparent 0 62%, rgba(248, 235, 196, .2) 70%, #FFF3CF 84%, #D4AF5A 92%, transparent 100%);
+  background: conic-gradient(from var(--beam-angle), transparent 0 62%, rgba(255, 217, 179, .2) 70%, #FFE6CC 84%, #E39A5C 92%, transparent 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   animation: beam-spin 3.6s linear infinite;
 }
 .btn-alert:hover {
-  background: linear-gradient(110deg, #B8913A 0%, #E6CB86 24%, #F8EBC4 40%, #D4AF5A 58%, #F3D785 76%, #B8913A 100%) 0 0 / 240% 100%;
-  color: #17120A; filter: brightness(1.06) saturate(1.08);
-  animation: gold-flow 2.4s ease-in-out infinite, gold-breathe 3.4s ease-in-out infinite;
+  background: linear-gradient(110deg, #C8743A 0%, #F0AE6A 24%, #FFD9B3 40%, #E39A5C 58%, #F5BC80 76%, #C8743A 100%) 0 0 / 240% 100%;
+  color: #1A0E05; filter: brightness(1.06) saturate(1.08);
+  animation: copper-flow 2.4s ease-in-out infinite, copper-breathe 3.4s ease-in-out infinite;
 }
 .btn-alert:hover::after { animation-duration: 1.6s; }
 .btn-alert:active { filter: brightness(.96); }
-.btn-alert:focus-visible { outline: 2px solid #F3D785; outline-offset: 4px; }
-@keyframes gold-flow { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
-@keyframes gold-sweep { 0%, 55% { background-position: 160% 0; } 85%, 100% { background-position: -60% 0; } }
-@keyframes gold-breathe {
-  0%, 100% { box-shadow: 0 0 0 1px rgba(243, 215, 133, .5), 0 10px 30px -10px rgba(212, 175, 90, .75), 0 0 24px -6px rgba(212, 175, 90, .5), inset 0 1px 0 rgba(255, 255, 255, .5); }
-  50%      { box-shadow: 0 0 0 1px rgba(243, 215, 133, .7), 0 12px 36px -8px rgba(212, 175, 90, .9), 0 0 46px 2px rgba(232, 196, 110, .55), inset 0 1px 0 rgba(255, 255, 255, .5); }
+.btn-alert:focus-visible { outline: 2px solid #F5BC80; outline-offset: 4px; }
+@keyframes copper-flow { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+@keyframes copper-sweep { 0%, 55% { background-position: 160% 0; } 85%, 100% { background-position: -60% 0; } }
+@keyframes copper-breathe {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(245, 188, 128, .5), 0 10px 30px -10px rgba(227, 154, 92, .75), 0 0 24px -6px rgba(227, 154, 92, .5), inset 0 1px 0 rgba(255, 255, 255, .5); }
+  50%      { box-shadow: 0 0 0 1px rgba(245, 188, 128, .7), 0 12px 36px -8px rgba(227, 154, 92, .9), 0 0 46px 2px rgba(240, 174, 106, .55), inset 0 1px 0 rgba(255, 255, 255, .5); }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn-alert, .btn-alert:hover, .btn-alert::after, .btn-alert::before { animation: none; }
@@ -1398,9 +1355,9 @@ h2 em { font-style: italic; color: var(--accent-soft); }
 /* The date is said under the window, and the rule only decorates: both hidden here so the three lines show. */
 .arrive-window .tg-day, .arrive-window .tg-rule { display: none; }
 .arrive-window .alert-caption { flex: none; padding-top: 6px; }
-.arrive-col--pro .arrive-window { border-color: rgba(212, 175, 90, .28); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .7), 0 0 50px -18px rgba(212, 175, 90, .35); }
+.arrive-col--pro .arrive-window { border-color: rgba(227, 154, 92, .28); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .7), 0 0 50px -18px rgba(227, 154, 92, .35); }
 .arrive-actions { display: flex; align-items: center; gap: 12px 20px; margin-top: 22px; }
-/* "Next check": a small live note beside the gold button, not a second box. */
+/* "Next check": a small live note beside the copper button, not a second box. */
 .arrive-watch { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 0; border: 0; background: none; font-size: 12.5px; line-height: 1.4; color: var(--text-soft); }
 .arrive-watch b { font-weight: 600; color: var(--text-soft); }
 .arrive-watch .watch-dot { margin-top: 4px; }
