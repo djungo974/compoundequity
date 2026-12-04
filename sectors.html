@@ -6,19 +6,19 @@
 <script>try{var t=localStorage.getItem("mm-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sectors — Metals &amp; Machines</title>
-<meta name="description" content="What we track in mining & critical minerals, uranium & nuclear fuel, and defense & military AI: the signals, the sources, and what would break each thesis.">
+<meta name="description" content="What we track in energy (uranium and oil), critical minerals and mining, and defense tech: the signals, the sources we read, and what would break each thesis.">
 <link rel="canonical" href="https://metalsandmachines.com/sectors.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Metals &amp; Machines">
 <meta property="og:title" content="Sectors — Metals &amp; Machines">
-<meta property="og:description" content="What we track in mining & critical minerals, uranium & nuclear fuel, and defense & military AI: the signals, the sources, and what would break each thesis.">
+<meta property="og:description" content="What we track in energy (uranium and oil), critical minerals and mining, and defense tech: the signals, the sources we read, and what would break each thesis.">
 <meta property="og:url" content="https://metalsandmachines.com/sectors.html">
 <meta property="og:image" content="https://metalsandmachines.com/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=9aa3c3dee5">
+<link rel="stylesheet" href="css/style.css?v=0f8c61d861">
 </head>
 <body>
 
@@ -57,8 +57,59 @@
     <div class="page-hero-glow"></div>
     <div class="container">
       <div class="eyebrow" data-reveal>Sectors</div>
-      <h1 data-reveal data-reveal-delay="1">Three sectors. What we watch, where we look, and what would prove us wrong.</h1>
+      <h1 data-reveal data-reveal-delay="1">Three pillars. What we watch, where we look, and what would prove us wrong.</h1>
       <p data-reveal data-reveal-delay="2">For each sector we publish our working thesis and the events that would break it. Every brief includes at least one signal that goes against the thesis — a thesis you never test isn't worth much.</p>
+    </div>
+  </section>
+
+  <!-- ENERGY (founder, 2026-12-03: oil joins uranium in one pillar). "Sources we read" lists only what the engine
+       reads; OPEC's own site refuses automated reading, so OPEC+ decisions come from the press. -->
+  <section class="sector-block c-uranium" id="energy">
+    <span id="uranium"></span>
+    <div class="container">
+      <div class="sector-banner photo-uranium" data-reveal>
+        <div class="inner"><span class="sector-tag c-uranium">Pillar 01</span><h2>Energy: uranium &amp; oil</h2></div>
+      </div>
+      <div class="thesis" data-reveal>
+        <b>Working thesis</b>
+        <p>Utilities, governments and large power buyers — data-center operators among them — are extending reactor lives, restarting idled plants and planning new capacity, while conversion and enrichment capacity outside Russia remains limited. Oil is still the fuel of armies and the main target of energy sanctions, so OPEC+ decisions, sanctions and U.S. inventories shape both prices and security.</p>
+      </div>
+      <div class="detail-cols">
+        <div class="card" data-reveal data-reveal-delay="1">
+          <h3>Signals we track</h3>
+          <ul>
+            <li>Reactor licensing, life extensions, restarts and new builds</li>
+            <li>Utility fuel contracting, conversion and enrichment capacity</li>
+            <li>Uranium spot and long-term price indicators (month-end)</li>
+            <li>WTI and Brent prices and their change over the week</li>
+            <li>U.S. crude inventories and the Strategic Petroleum Reserve</li>
+            <li>OPEC+ production decisions</li>
+            <li>Sanctions and import rules on oil and nuclear fuel</li>
+          </ul>
+        </div>
+        <div class="card" data-reveal data-reveal-delay="2">
+          <h3>Sources we read</h3>
+          <ul>
+            <li>U.S. Nuclear Regulatory Commission (NRC): news releases and Federal Register notices</li>
+            <li>International Atomic Energy Agency (IAEA)</li>
+            <li>U.S. Energy Information Administration (EIA): weekly petroleum report, spot prices, releases</li>
+            <li>CFTC Commitments of Traders (crude oil)</li>
+            <li>Cameco's published uranium price indicators</li>
+            <li>SEC EDGAR filings of the companies we follow</li>
+            <li>World Nuclear News and OilPrice.com</li>
+          </ul>
+        </div>
+        <div class="card" data-reveal data-reveal-delay="3">
+          <h3>What would break the thesis</h3>
+          <ul>
+            <li>Reactor projects delayed, cancelled or closed early</li>
+            <li>Restrictions on Russian fuel are eased</li>
+            <li>A serious nuclear incident reverses policy</li>
+            <li>Data-center power demand is met mostly by other sources</li>
+            <li>Sanctions on major oil exporters are lifted, or OPEC+ adds supply for a long period</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -66,7 +117,7 @@
   <section class="sector-block c-mining" id="mining">
     <div class="container">
       <div class="sector-banner photo-mining" data-reveal>
-        <div class="inner"><span class="sector-tag c-mining">Sector 01</span><h2>Mining &amp; critical minerals</h2></div>
+        <div class="inner"><span class="sector-tag c-mining">Pillar 02</span><h2>Critical minerals &amp; mining</h2></div>
       </div>
       <div class="thesis" data-reveal>
         <b>Working thesis</b>
@@ -88,12 +139,9 @@
         <div class="card" data-reveal data-reveal-delay="2">
           <h3>Sources we read</h3>
           <ul>
-            <li>SEDAR+ filings (Canada)</li>
-            <li>ASX company announcements (Australia)</li>
-            <li>SEC EDGAR filings (U.S.)</li>
-            <li>USGS mineral commodity data and critical-minerals list</li>
-            <li>Government funding and policy notices</li>
-            <li>Company press releases and technical reports</li>
+            <li>U.S. Department of Energy notices (Federal Register)</li>
+            <li>SEC EDGAR filings of the companies we follow</li>
+            <li>Mining Weekly</li>
           </ul>
         </div>
         <div class="card" data-reveal data-reveal-delay="3">
@@ -110,59 +158,11 @@
     </div>
   </section>
 
-  <!-- URANIUM -->
-  <section class="sector-block c-uranium" id="uranium">
-    <div class="container">
-      <div class="sector-banner photo-uranium" data-reveal>
-        <div class="inner"><span class="sector-tag c-uranium">Sector 02</span><h2>Uranium &amp; nuclear fuel</h2></div>
-      </div>
-      <div class="thesis" data-reveal>
-        <b>Working thesis</b>
-        <p>Utilities, governments and large power buyers — data-center operators among them — are extending reactor lives, restarting idled plants and planning new capacity. Meanwhile, mining, conversion and enrichment capacity outside Russia remains limited after years of underinvestment.</p>
-      </div>
-      <div class="detail-cols">
-        <div class="card" data-reveal data-reveal-delay="1">
-          <h3>Signals we track</h3>
-          <ul>
-            <li>Reactor licensing, life extensions, restarts and new builds</li>
-            <li>Small modular reactor milestones</li>
-            <li>Utility fuel contracting</li>
-            <li>Producer output, guidance and mine restarts</li>
-            <li>Conversion and enrichment capacity announcements</li>
-            <li>Holdings published by physical uranium trusts</li>
-            <li>Sanctions and import rules on nuclear fuel</li>
-          </ul>
-        </div>
-        <div class="card" data-reveal data-reveal-delay="2">
-          <h3>Sources we read</h3>
-          <ul>
-            <li>U.S. Nuclear Regulatory Commission (NRC)</li>
-            <li>International Atomic Energy Agency (IAEA)</li>
-            <li>World Nuclear Association</li>
-            <li>U.S. Energy Information Administration (EIA) uranium reports</li>
-            <li>Producer releases and published price indicators</li>
-            <li>SEC EDGAR and SEDAR+ filings</li>
-          </ul>
-        </div>
-        <div class="card" data-reveal data-reveal-delay="3">
-          <h3>What would break the thesis</h3>
-          <ul>
-            <li>Reactor projects delayed, cancelled or closed early</li>
-            <li>Idled mines restart faster than demand grows</li>
-            <li>Restrictions on Russian fuel are eased</li>
-            <li>A serious nuclear incident reverses policy</li>
-            <li>Data-center power demand is met mostly by other sources</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- DEFENSE -->
   <section class="sector-block c-defense" id="defense">
     <div class="container">
       <div class="sector-banner photo-defense" data-reveal>
-        <div class="inner"><span class="sector-tag c-defense">Sector 03</span><h2>Defense &amp; military AI</h2></div>
+        <div class="inner"><span class="sector-tag c-defense">Pillar 03</span><h2>Defense tech</h2></div>
       </div>
       <div class="thesis" data-reveal>
         <b>Working thesis</b>
@@ -176,19 +176,16 @@
             <li>Budget requests and appropriations</li>
             <li>NATO and European defense spending decisions</li>
             <li>Autonomy, drone, space and AI program milestones</li>
-            <li>Export approvals and restrictions</li>
-            <li>Insider transactions reported to the SEC</li>
+            <li>Export approvals, arms sales and restrictions</li>
           </ul>
         </div>
         <div class="card" data-reveal data-reveal-delay="2">
           <h3>Sources we read</h3>
           <ul>
             <li>U.S. Department of Defense daily contract announcements</li>
-            <li>SAM.gov awards and solicitations</li>
-            <li>Congressional budget and appropriations documents</li>
-            <li>NATO publications and European ministries of defense</li>
-            <li>SEC EDGAR (8-K, 10-Q, Form 4)</li>
-            <li>Company press releases</li>
+            <li>Department of Defense notices (Federal Register), including arms-sale notifications</li>
+            <li>SEC EDGAR filings of the companies we follow</li>
+            <li>Defense One and Breaking Defense</li>
           </ul>
         </div>
         <div class="card" data-reveal data-reveal-delay="3">
@@ -225,7 +222,7 @@
     <div class="footer-top">
       <div>
         <a href="index.html" class="brand footer-logo" aria-label="Metals &amp; Machines home"><img class="logo-on-dark" src="assets/img/logo-dark.svg" alt="" width="560" height="120" loading="lazy"><img class="logo-on-light" src="assets/img/logo-light.svg" alt="" width="560" height="120" loading="lazy"></a>
-        <p class="footer-desc">A weekly research brief on mining, uranium and defense, delivered on Telegram. Same content for every reader. Not investment advice.</p>
+        <p class="footer-desc">A weekly research brief on energy, critical minerals and defense tech, on Telegram and by email. Same content for every reader. Not investment advice.</p>
       </div>
       <div>
         <h5>Product</h5>
