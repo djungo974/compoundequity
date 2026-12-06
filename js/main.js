@@ -195,7 +195,8 @@
   // Home hero: a film that plays as you scroll. Each act is a public-domain clip cut into frames
   // (tools/extract-frames.mjs writes assets/film/<act>/f001.webp …). The section is 430vh tall and its inside sticks
   // to the screen: how far you are through it picks the frame drawn on the canvas, so scrolling down plays the film
-  // and scrolling up rewinds it. An act opens through a ring growing from the centre, like a radar ping.
+  // and scrolling up rewinds it. An act opens through a ring growing from the centre, like a radar ping. Under the
+  // headline, before any scroll, the first act plays by itself (paintMetals).
   // Phones and data saver never load the frames: they get three stills fading into each other.
   // With animations off (the nav's switch) it is a plain hero over one still, on every device.
   function initHeroFilm() {
@@ -293,37 +294,38 @@
     function paint(act, local, t) {
       if (act.files && act.name === "energy") return paintEnergy(act, local, t);
       if (act.files && act.name === "machines") return paintMachines(act, local, t);
+      if (act.name === "metals") return paintMetals(act, local, t);
       const img = frameOf(act, local);
       if (img) cover(img);
-      if (act.name === "metals") sparks(local, t);
     }
-    // 01 Metals: sparks fly up from the fire, the nearest plane, rising faster than the film as the page scrolls.
-    function sparks(local, t) {
-      // Not over the first screen's words: the sparks come in once the headline has gone.
-      const show = Math.min(1, Math.max(0, (local * share - INTRO_END) / 0.03));
-      if (!show) return;
-      const W = canvas.width, H = canvas.height, lift = -local * 0.18 * H;
-      ctx.save();
-      ctx.globalCompositeOperation = "lighter";
-      ctx.lineCap = "round";
-      const unit = Math.max(1, W / 900);
-      for (let k = 0; k < 80; k++) {
-        const r1 = rnd(k, 1), r2 = rnd(k, 2), r3 = rnd(k, 3);
-        const life = 1.1 + r1 * 1.4, a = (t / life + r2) % 1, age = a * life;
-        const vx = (r3 - 0.5) * 0.26 * W, vy = -(0.25 + r1 * 0.5) * H;
-        const x = W * (0.5 + (r2 - 0.5) * 0.12) + vx * age;
-        const y = H * 0.74 + vy * age + 0.35 * H * age * age + lift;
-        const fade = show * (1 - a) * Math.min(1, a * 8);
-        const tx = x - vx * 0.045, ty = y - (vy + 0.7 * H * age) * 0.045;
-        // A wide orange glow under a thin white-hot core.
-        ctx.strokeStyle = "rgba(255, 120, 30, " + (0.45 * fade).toFixed(3) + ")";
-        ctx.lineWidth = unit * (3.5 + 2 * r3);
-        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty); ctx.stroke();
-        ctx.strokeStyle = "rgba(255, " + Math.round(200 + 50 * (1 - a)) + ", " + Math.round(120 + 110 * (1 - a)) + ", " + fade.toFixed(3) + ")";
-        ctx.lineWidth = unit * (1.2 + r3);
-        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty); ctx.stroke();
+    // 01 Metals (2026-12-04): Landsat frames of the lithium ponds growing, 2000 to 2021; the view also closes in
+    // slowly as the page scrolls, like a satellite coming down. At the top it matches the still under the headline.
+    // While the headline is up, the ponds grow by themselves (founder, 2026-12-06: "animation sans scroller"): once
+    // all the frames are in, 2000 to 2021 in about 7 s, a pause, then again from 2000 through a short fade. Past the
+    // headline the scroll takes over, and the picture on screen fades into the one the scroll asks for.
+    const AUTO_RUN = 7, AUTO_HOLD = 1.8, FADE = 0.7;
+    let introUp = true, autoFrom = 0, wasAuto = null, swapAt = -1, swapFrom = 0, lastMetals = 0;
+    function paintMetals(act, local, t) {
+      const z = 1 + 0.1 * Math.min(Math.max(local, 0), 1);   // the close-in follows the scroll only
+      const auto = introUp && act.loaded === act.count;
+      if (wasAuto !== null && auto !== wasAuto) { swapAt = t; swapFrom = lastMetals; }
+      if (auto && !wasAuto) autoFrom = t;
+      wasAuto = auto;
+      let k = local, under = null, alpha = 1;
+      if (auto) {
+        const c = (t - autoFrom) % (AUTO_RUN + AUTO_HOLD);
+        k = Math.min(c / AUTO_RUN, 1);
+        if (t - autoFrom > AUTO_RUN && c < FADE) { under = 1; alpha = c / FADE; }
       }
-      ctx.restore();
+      if (swapAt >= 0 && t - swapAt < FADE) { under = swapFrom; alpha = (t - swapAt) / FADE; }
+      const below = under === null ? null : frameOf(act, under);
+      const img = frameOf(act, k);
+      if (!img) return;
+      if (below) coverAt(below, z, 0.5, 0.5);
+      ctx.globalAlpha = below ? alpha : 1;
+      coverAt(img, z, 0.5, 0.5);
+      ctx.globalAlpha = 1;
+      lastMetals = k;
     }
     // 02 Energy: the reactor pool zooms slowly, the glowing core (the same photo, faded towards its edges) comes
     // forward faster and breathes, blue specks rise in front.
@@ -414,13 +416,15 @@
       // Captions, bar and nav follow the same progress.
       if (intro) intro.classList.toggle("is-off", p > INTRO_END);
       film.classList.toggle("is-past-intro", p > INTRO_END);
+      introUp = p <= INTRO_END;
+      if (film.dataset.act !== act.name) film.dataset.act = act.name;   // the lithium act takes a lighter veil (CSS)
       if (bar) bar.classList.toggle("is-on", p > INTRO_END && p < 0.995);
       beats.forEach((b, n) => b.classList.toggle("is-on", n === i && local > (n === 0 ? 0.34 : 0.2) && local < 0.93));
       steps.forEach((s, n) => s.classList.toggle("is-on", n === i));
       underNav();
       if (p > act.from + share * 0.35) load(i + 1);
 
-      // The layers and the sparks live on their own, so every frame is drawn (the loop below runs only while the
+      // The layers live on their own, so every frame is drawn (the loop below runs only while the
       // film is on screen).
       const t = performance.now() / 1000;
       const wipe = i > 0 ? (p - act.from) / WIPE : 1;
@@ -451,7 +455,7 @@
       }
       if (!playing) { playing = true; film.classList.add("is-playing"); }
     }
-    // While the film is on and in view, it is drawn every frame (the sparks, specks, clouds and the core's glow move
+    // While the film is on and in view, it is drawn every frame (the specks, clouds and the core's glow move
     // on their own); off screen or with animations off, nothing runs.
     let looping = false;
     function loop() {
