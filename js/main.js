@@ -196,7 +196,7 @@
   // (tools/extract-frames.mjs writes assets/film/<act>/f001.webp …). The section is 430vh tall and its inside sticks
   // to the screen: how far you are through it picks the frame drawn on the canvas, so scrolling down plays the film
   // and scrolling up rewinds it. An act opens through a ring growing from the centre, like a radar ping. Under the
-  // headline, before any scroll, the first act plays by itself (paintMetals).
+  // headline, before any scroll, a satellite passes over the first act (paintMetals).
   // Phones and data saver never load the frames: they get three stills fading into each other.
   // With animations off (the nav's switch) it is a plain hero over one still, on every device.
   function initHeroFilm() {
@@ -300,10 +300,12 @@
     }
     // 01 Metals (2026-12-04): Landsat frames of the lithium ponds growing, 2000 to 2021; the view also closes in
     // slowly as the page scrolls, like a satellite coming down. At the top it matches the still under the headline.
-    // While the headline is up, the ponds grow by themselves (founder, 2026-12-06: "animation sans scroller"): once
-    // all the frames are in, 2000 to 2021 in about 7 s, a pause, then again from 2000 through a short fade. Past the
-    // headline the scroll takes over, and the picture on screen fades into the one the scroll asks for.
-    const AUTO_RUN = 7, AUTO_HOLD = 1.8, FADE = 0.7;
+    // While the headline is up (founder, 2026-12-06: "un genre de satellite passe au-dessus"), once all the frames are
+    // in, a satellite drawn here crosses the picture three times; behind its scan line the ground shows a later view,
+    // then a pause and back to the first view through a fade. A generic satellite: no maker's shape or mark. Past
+    // the headline the scroll takes over, and the picture on screen fades into the one the scroll asks for.
+    const PASS = 2.8, GAP = 1.2, HOLD = 2.4, FADE = 0.7, STEPS = [0, 1 / 3, 2 / 3, 1];
+    const CYCLE = (STEPS.length - 1) * (PASS + GAP) + HOLD + FADE;
     let introUp = true, autoFrom = 0, wasAuto = null, swapAt = -1, swapFrom = 0, lastMetals = 0;
     function paintMetals(act, local, t) {
       const z = 1 + 0.1 * Math.min(Math.max(local, 0), 1);   // the close-in follows the scroll only
@@ -311,11 +313,18 @@
       if (wasAuto !== null && auto !== wasAuto) { swapAt = t; swapFrom = lastMetals; }
       if (auto && !wasAuto) autoFrom = t;
       wasAuto = auto;
-      let k = local, under = null, alpha = 1;
+      let k = local, under = null, alpha = 1, pass = null;
       if (auto) {
-        const c = (t - autoFrom) % (AUTO_RUN + AUTO_HOLD);
-        k = Math.min(c / AUTO_RUN, 1);
-        if (t - autoFrom > AUTO_RUN && c < FADE) { under = 1; alpha = c / FADE; }
+        const c = (t - autoFrom) % CYCLE, j = Math.floor(c / (PASS + GAP));
+        if (j < STEPS.length - 1) {
+          const into = c - j * (PASS + GAP);
+          if (into < PASS) { k = STEPS[j]; pass = { to: STEPS[j + 1], u: into / PASS }; }
+          else k = STEPS[j + 1];
+        } else {
+          const after = c - (STEPS.length - 1) * (PASS + GAP) - HOLD;
+          k = after > 0 ? STEPS[0] : 1;
+          if (after > 0) { under = 1; alpha = Math.min(after / FADE, 1); }
+        }
       }
       if (swapAt >= 0 && t - swapAt < FADE) { under = swapFrom; alpha = (t - swapAt) / FADE; }
       const below = under === null ? null : frameOf(act, under);
@@ -325,7 +334,60 @@
       ctx.globalAlpha = below ? alpha : 1;
       coverAt(img, z, 0.5, 0.5);
       ctx.globalAlpha = 1;
-      lastMetals = k;
+      lastMetals = pass && pass.u > 0.5 ? pass.to : k;
+      if (pass) satellitePass(frameOf(act, pass.to), z, pass.u);
+    }
+    // The track runs down the right of the picture, leaning a little, clear of the headline; the scan line crosses
+    // the whole picture, brightest under the satellite, and the newer view shows behind it.
+    function satellitePass(next, z, u) {
+      const W = canvas.width, H = canvas.height, unit = W / 1280, L = Math.hypot(W, H);
+      const ax = 0.8 * W, tx = -0.14 * W, ty = 1.24 * H, tl = Math.hypot(tx, ty), dx = tx / tl, dy = ty / tl;
+      // How far along the track the line must travel to sweep every corner, plus a margin for the satellite itself.
+      const proj = [[0, 0], [W, 0], [0, H], [W, H]].map(([x, y]) => (x - ax) * dx + y * dy);
+      const lead = 150 * unit, from = Math.min(...proj) - lead, to = Math.max(...proj) + lead;
+      const s = from + (to - from) * u, px = ax + dx * s, py = dy * s;
+      const ang = Math.atan2(dy, dx) - Math.PI / 2;   // turned so that +y points along the track
+      if (next) {
+        ctx.save();
+        ctx.translate(px, py); ctx.rotate(ang);
+        ctx.beginPath(); ctx.rect(-L, -2 * L, 2 * L, 2 * L);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clip();
+        coverAt(next, z, 0.5, 0.5);
+        ctx.restore();
+      }
+      ctx.save();
+      ctx.translate(px, py); ctx.rotate(ang);
+      const band = ctx.createLinearGradient(0, -70 * unit, 0, 0);
+      band.addColorStop(0, "rgba(160, 220, 255, 0)"); band.addColorStop(1, "rgba(160, 220, 255, 0.16)");
+      ctx.fillStyle = band; ctx.fillRect(-L, -70 * unit, 2 * L, 70 * unit);
+      const line = ctx.createLinearGradient(-W, 0, W, 0);
+      line.addColorStop(0, "rgba(190, 232, 255, 0.2)"); line.addColorStop(0.5, "rgba(225, 245, 255, 0.95)"); line.addColorStop(1, "rgba(190, 232, 255, 0.2)");
+      ctx.fillStyle = line; ctx.fillRect(-L, -1.2 * unit, 2 * L, 2.4 * unit);
+      // The satellite, seen from above: a flat body and one long solar wing, its shadow on the ground below.
+      const k = unit * 1.05, pw = 118 * k, ph = 30 * k, p0 = 20 * k;
+      ctx.shadowColor = "rgba(0, 0, 0, 0.55)"; ctx.shadowBlur = 16 * k; ctx.shadowOffsetX = 10 * k; ctx.shadowOffsetY = 14 * k;
+      const glint = 0.15 + 0.7 * u;   // the sun's glint slides along the wing during the pass
+      const pg = ctx.createLinearGradient(p0, -ph / 2, p0 + pw, ph / 2);
+      pg.addColorStop(0, "#14213d"); pg.addColorStop(glint - 0.15, "#1b2f57"); pg.addColorStop(glint, "#6687c0");
+      pg.addColorStop(glint + 0.15, "#1b2f57"); pg.addColorStop(1, "#101a30");
+      ctx.fillStyle = pg; ctx.fillRect(p0, -ph / 2, pw, ph);
+      ctx.fillStyle = "#9aa3ad"; ctx.fillRect(13 * k, -2 * k, 8 * k, 4 * k);
+      const bg = ctx.createLinearGradient(-20 * k, -14 * k, 14 * k, 14 * k);
+      bg.addColorStop(0, "#f1f3f5"); bg.addColorStop(0.55, "#b9c0c8"); bg.addColorStop(1, "#7d858e");
+      ctx.fillStyle = bg; ctx.fillRect(-20 * k, -14 * k, 34 * k, 28 * k);
+      ctx.shadowColor = "transparent";
+      ctx.lineWidth = Math.max(1, 0.8 * k);
+      ctx.strokeStyle = "rgba(150, 180, 225, 0.45)";
+      ctx.beginPath();
+      for (let i = 1; i < 10; i++) { const x = p0 + pw * i / 10; ctx.moveTo(x, -ph / 2); ctx.lineTo(x, ph / 2); }
+      ctx.moveTo(p0, 0); ctx.lineTo(p0 + pw, 0);
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(220, 228, 238, 0.7)"; ctx.strokeRect(p0, -ph / 2, pw, ph);
+      ctx.fillStyle = "rgba(60, 66, 74, 0.55)"; ctx.fillRect(-16 * k, -10 * k, 12 * k, 8 * k); ctx.fillRect(-16 * k, 2 * k, 12 * k, 8 * k);
+      ctx.beginPath(); ctx.arc(5 * k, 0, 5.5 * k, 0, Math.PI * 2);
+      ctx.fillStyle = "#e9edf1"; ctx.fill(); ctx.strokeStyle = "rgba(90, 98, 108, 0.6)"; ctx.stroke();
+      ctx.restore();
     }
     // 02 Energy: the reactor pool zooms slowly, the glowing core (the same photo, faded towards its edges) comes
     // forward faster and breathes, blue specks rise in front.
