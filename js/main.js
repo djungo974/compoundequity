@@ -7,10 +7,11 @@
 (function () {
   "use strict";
 
-  // Paid plans are sold through Stripe Payment Links. Until they exist the Pro buttons say "Opens at launch".
+  // Paid plans are sold through Stripe Payment Links (live since 2026-12-11: US$19 a month, US$190 a year). With no
+  // link, the Pro buttons say "Opens at launch".
   const SITE = {
     bot: "MetalsMachinesBot",
-    paymentLinks: { monthly: "", annual: "" },
+    paymentLinks: { monthly: "https://buy.stripe.com/dRm28t7T36i0e1U9Sz5kk04", annual: "https://buy.stripe.com/cNi00l0qB7m40b4aWD5kk05" },
     // Only real subscribers who agreed to be quoted, e.g. { quote: "…", name: "Daniel R.", role: "Engineer, Texas" }.
     // Never invented (FTC rule on fake reviews). The home page section stays hidden while this list is empty.
     testimonials: [],
