@@ -1029,6 +1029,10 @@ h2 em { font-style: italic; color: var(--accent-soft); }
 /* A plain text link next to a button: the second choice, never competing with the first. */
 .text-link { font-size: 14.5px; font-weight: 600; color: var(--text); border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; transition: border-color .25s var(--ease); }
 .text-link:hover { border-color: var(--text); }
+/* On the first screen, "Compare free and Pro" is an outlined copper button: easier to see, still second to the
+   filled Telegram button, no fill colour added (founder, 2026-12-15, option C of three). */
+.film-copy .hero-cta .text-link { display: inline-flex; align-items: center; font-size: 15px; padding: 13px 24px; border: 1px solid #E39A5C; border-radius: 999px; color: #F5BC80; background: rgba(8, 11, 14, .38); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 0 0 1px rgba(227, 154, 92, .15), 0 8px 22px -10px rgba(0, 0, 0, .8); transition: border-color .25s var(--ease), background .25s var(--ease), color .25s var(--ease), transform .25s var(--ease); }
+.film-copy .hero-cta .text-link:hover { border-color: #F5BC80; color: #FFD7AE; background: rgba(8, 11, 14, .55); transform: translateY(-2px); }
 
 /* ---------- Past issues (archive.html): every free issue as it was sent, built from data/issues.json ---------- */
 .issue-list { display: grid; gap: 28px; max-width: 820px; }
