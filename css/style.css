@@ -676,8 +676,9 @@ section { position: relative; }
    - Plans: NASA Earth Observatory, "City Lights of the United States 2012" (public domain), 75% saturation, 85%
      brightness. The whole photo spans the screen width from the top of the section so the outline of the United
      States reads at a glance, then fades into the background (the photo is 3:2, so its height is 66.7vw).
-   - Final call to action: U.S. Department of Energy, "Gas centrifuge cascade" (public domain), 70% saturation,
-     80% brightness. */
+   - Final call to action (founder, 2026-12-15, after the gas centrifuges, which few readers recognise): U.S.
+     Geological Survey, "Morenci porphyry copper mine, Arizona" (public domain), resized to 2000 px, colours as shot:
+     the pit's terraces show above and below the panel, and their ochre goes with the copper of the logo. */
 .section-photo {
   --bg: #0F1317; --bg-raised: #141A1F; --surface: #1A2128; --surface-2: #222A32;
   --text: #EEF2F5; --text-soft: #BCB6AE; --text-faint: #8D877F;
@@ -703,7 +704,7 @@ section { position: relative; }
 .section-photo--plans { background-image: url("../assets/img/plans-night.jpg"); background-position: 50% 0; background-size: 100% auto; }
 .section-photo--plans::before { background: linear-gradient(180deg, rgba(15,19,23,.55) 0, rgba(15,19,23,.22) 18vw, rgba(15,19,23,.35) 45vw, #0F1317 66.7vw); }
 
-.section-photo--cta { background-image: url("../assets/img/cta-centrifuges.jpg"); background-position: 50% 45%; background-size: cover; }
+.section-photo--cta { background-image: url("../assets/img/cta-morenci.webp"); background-position: 50% 50%; background-size: cover; }
 .section-photo--cta::before { background: linear-gradient(180deg, rgba(15,19,23,.85) 0%, rgba(15,19,23,.40) 30%, rgba(15,19,23,.40) 70%, rgba(10,8,6,.95) 100%); }
 
 /* Phones: the map sits behind the title, a little larger and lower so the country stays readable. */
