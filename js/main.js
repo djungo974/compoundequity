@@ -574,7 +574,10 @@
       const head = el("p");
       head.append(el("b", "", "METALS & MACHINES · WEEKLY" + (issue.no ? " #" + issue.no : "")), el("br"), el("b", "", issue.title));
       const quote = el("p", "tg-quote");
-      quote.append(el("b", "", "Disclosure"), el("br"), "The watchlist is built from the largest holdings of three reference ETFs…");
+      // The disclosure's first words as that issue sent them ("three" reference ETFs until Weekly #3, "four" since).
+      const disclosure = (issue.page && Array.isArray(issue.page.disclosure) && issue.page.disclosure[0]) || "";
+      const cut = disclosure.indexOf(":");
+      quote.append(el("b", "", "Disclosure"), el("br"), (cut > 0 ? disclosure.slice(0, cut) : "The watchlist is built from the largest holdings of three reference ETFs") + "…");
       text.append(head, el("p", "tg-rule", "──────────────"), (() => { const p = el("p"); p.appendChild(el("b", "", "THE WEEK IN 60 SECONDS")); return p; })(),
         ...issue.lines.map((l) => line("p", l)), quote, el("span", "tg-time", issue.time || "09:00"));
       bubble.appendChild(text);
@@ -614,7 +617,10 @@
         const href = pageOf(issue);
         const h2 = el("h2");
         h2.appendChild(href ? link(href, issue.title) : document.createTextNode(issue.title));
-        card.append(el("p", "issue-meta", when(issue.date, { weekday: "long", month: "long", day: "numeric", year: "numeric" }) + (issue.no ? " · Weekly #" + issue.no : "")), h2);
+        // An issue added to the archive after its Sunday says so (founder, 2026-12-16).
+        const late = /^\d{4}-\d{2}-\d{2}$/.test(issue.added || "") && issue.added > issue.date
+          ? " · added here late, on " + when(issue.added, { month: "long", day: "numeric", year: "numeric" }) : "";
+        card.append(el("p", "issue-meta", when(issue.date, { weekday: "long", month: "long", day: "numeric", year: "numeric" }) + (issue.no ? " · Weekly #" + issue.no : "") + late), h2);
         const img = photoOf(issue);
         if (img) {
           const fig = el("figure", "issue-photo");
@@ -630,6 +636,13 @@
         const ul = el("ul", "issue-lines");
         ul.append(...issue.lines.map((l) => line("li", l)));
         card.append(el("h3", "", "The week in 60 seconds"), ul);
+        // Since Weekly #5 the free part lists the week's Pro alerts (time and headline only).
+        const alerts = (Array.isArray(issue.alerts) ? issue.alerts : []).filter((a) => a && a.when && a.title);
+        if (alerts.length) {
+          const al = el("ul", "issue-lines");
+          al.append(...alerts.map((a) => { const li = el("li"); li.append("🔔 ", el("b", "", a.when), " — " + a.title); return li; }));
+          card.append(el("h3", "", "Pro alerts that week"), al);
+        }
         if (issue.pro) { const p = el("p", "issue-pro"); p.append(el("b", "", "In Pro that week: "), issue.pro); card.appendChild(p); }
         if (href) card.appendChild(link(href, "Read the issue, with a preview of the Pro part →", "issue-open"));
         return card;

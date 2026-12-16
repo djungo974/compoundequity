@@ -1073,6 +1073,8 @@ h2 em { font-style: italic; color: var(--accent-soft); }
 .dd h4 { font-size: 17px; line-height: 1.4; color: var(--text); }
 .dd-preview { margin-top: 8px; color: var(--text-soft); line-height: 1.65; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); }
 .dd-preview b { color: var(--text); }
+/* A story whose text never reached the Pro channel (Weekly #5, a dropped connection): a plain note, read in full. */
+.dd-note { margin-top: 8px; color: var(--text-soft); line-height: 1.65; font-style: italic; }
 .dd-locked { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 13.5px; color: var(--text-faint); }
 .lock-ico { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .lock-card { margin-top: 28px; padding: 24px 26px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: var(--radius-m); background: var(--accent-tint); }
