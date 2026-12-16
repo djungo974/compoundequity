@@ -1,6 +1,234 @@
 {
-  "note": "Every issue really sent, newest first. The free part (title, photo, lines, Pro teaser) is copied word for word from what the Issue Desk sent to the public channel. \"page\" holds only a preview of the Pro part, taken from the Pro messages by tools/issue-from-sent.mjs: each deep dive's heading, the first two sentences of \"What happened\" and its sources, plus counts of what stays locked. Nothing here is a sample. The home page shows the first entry; archive.html lists them all; tools/build-issue-pages.mjs writes issues/<slug>.html.",
+  "note": "Every issue really sent, newest first. The free part (title, photo, lines, Pro alerts of the week, Pro teaser) is copied word for word from what the Issue Desk sent to the public channel. \"page\" holds only a preview of the Pro part, taken from the Pro messages by tools/issue-from-sent.mjs: each deep dive's heading, the first two sentences of \"What happened\" and its sources, plus counts of what stays locked. Nothing here is a sample. \"added\" is the date an issue was added to the archive when that was later than its Sunday; a deep dive with a \"note\" did not reach the Pro channel, and the note says so. \"added\" is the date an issue was added to the archive when that was later than its Sunday; a deep dive with a \"note\" did not reach the Pro channel, and the note says so. The home page shows the first entry; archive.html lists them all; tools/build-issue-pages.mjs writes issues/<slug>.html.",
   "issues": [
+    {
+      "no": 5,
+      "date": "2026-12-13",
+      "time": "09:00",
+      "title": "France advances EPR2, Centrus speeds enrichment, Hormuz stays risky",
+      "photo": {
+        "src": "assets/img/issues/2026-12-13.jpg",
+        "alt": "An F-15E flying with an XQ-58A piloted by AI agents during a test",
+        "caption": "File photo: An F-15E flying with an XQ-58A piloted by AI agents during a test.",
+        "credit": "U.S. Air Force, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:AI_agents_pilot_XQ-58A_Valkyrie_(8279103).jpg"
+      },
+      "lines": [
+        {
+          "sector": "Uranium",
+          "mark": "🟢",
+          "text": "EDF took its final investment decision on the first six EPR2 reactors and launched a second phase of eight more, while Centrus said it will deploy 96 new enrichment cascades at Piketon by 2033."
+        },
+        {
+          "sector": "Oil",
+          "mark": "⚫",
+          "text": "Sinopec expects China's crude oil demand to fall 8% this year, the sharpest drop on record, even as attacks on shipping in and around the Strait of Hormuz continue."
+        },
+        {
+          "sector": "Mining",
+          "mark": "🟠",
+          "text": "Barrick confirmed eight deaths after a terrorist attack at its Reko Diq copper and gold mine in Pakistan, and all operations there remain suspended."
+        },
+        {
+          "sector": "Defense & AI",
+          "mark": "🟣",
+          "text": "The Army awarded Carnegie Robotics a $605.7 million contract for autonomous logistics vehicle software, and the Pentagon's comptroller said it needs $45 billion in new missile money."
+        }
+      ],
+      "alerts": [
+        {
+          "when": "Friday 5:30 PM",
+          "title": "EDF approves final investment for six EPR2 reactors"
+        }
+      ],
+      "pro": "Pro deep dives cover the EPR2 build schedule and its fuel demand, the Hormuz shipping risk against a record Chinese demand drop, Burkina Faso's exit from EITI, and the Army's autonomy contract path.",
+      "added": "2026-12-16",
+      "page": {
+        "slug": "weekly-5",
+        "legend": "🔴 major · 🟠 important · 🟡 worth knowing · ⚪ background",
+        "deepDives": [
+          {
+            "marks": "🟠 ⚛️",
+            "sector": "Uranium",
+            "title": "EDF commits to six EPR2 reactors and opens a second phase",
+            "sources": [],
+            "note": "The text of this story did not reach the Pro channel that day: the connection dropped while it was being sent. Pro had this news in the alert of Friday, December 11, at 5:30 PM New York time."
+          },
+          {
+            "marks": "🔴 🛢️",
+            "sector": "Oil",
+            "title": "Record Chinese demand drop meets attacks near Hormuz",
+            "excerpt": "Sinopec expects China's crude oil demand to drop by 8% this year, which Bloomberg reported would be the sharpest demand drop in China on record. Demand could fall to 716 million tons this year and rebound modestly to 720 million tons in 2027.",
+            "more": true,
+            "sources": [
+              {
+                "title": "China Faces Its Biggest Oil Demand Slump on Record",
+                "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Faces-Its-Biggest-Oil-Demand-Slump-on-Record.html"
+              },
+              {
+                "title": "Qatari LNG Tanker Ablaze After Strike in Strait of Hormuz",
+                "url": "https://oilprice.com/Latest-Energy-News/World-News/Qatari-LNG-Tanker-Ablaze-After-Strike-in-Strait-of-Hormuz.html"
+              }
+            ]
+          },
+          {
+            "marks": "🟠 ⛏️",
+            "sector": "Mining",
+            "title": "Fatal attack suspends Reko Diq; Burkina Faso leaves EITI",
+            "excerpt": "Barrick Mining Corporation confirmed the death of four employees and four contractors following a terrorist attack at the Reko Diq copper and gold mine, in Pakistan's Chagai District. The company says it is working with Pakistani authorities to secure remaining personnel, and all operations at Reko Diq remain suspended.",
+            "more": true,
+            "sources": [
+              {
+                "title": "Barrick confirms eight fatalities at Reko Diq after terrorist attack",
+                "url": "https://www.miningweekly.com/article/barrick-confirms-eight-fatalities-at-reko-diq-after-terrorist-attack-2026-12-07"
+              },
+              {
+                "title": "Burkina Faso drops international mining initiative to self-regulate gold sector",
+                "url": "https://www.miningweekly.com/article/burkina-faso-drops-international-mining-initiative-to-self-regulate-gold-sector-2026-12-07"
+              }
+            ]
+          },
+          {
+            "marks": "🟠 🛡️",
+            "sector": "Defense & AI",
+            "title": "Army picks Carnegie Robotics for autonomous convoy software",
+            "excerpt": "The Army awarded Carnegie Robotics a $605.7 million indefinite-delivery/indefinite-quantity contract for the Autonomy Transport Vehicle System (ATV-S), the Pentagon announced Thursday. It is the first production contract for the program, which is expected to finish by the end of 2036.",
+            "more": true,
+            "sources": [
+              {
+                "title": "Army awards Carnegie Robotics $606M to develop autonomous logistics vehicles",
+                "url": "https://breakingdefense.com/2026/12/army-awards-carnegie-robotics-606m-to-develop-autonomous-logistics-vehicles/"
+              },
+              {
+                "title": "The Pentagon needs $45B in new missile money, comptroller says",
+                "url": "https://breakingdefense.com/2026/12/the-pentagon-needs-45b-in-new-missile-money-comptroller-says/"
+              }
+            ]
+          }
+        ],
+        "locked": {
+          "analysis": 3,
+          "watchlist": 16,
+          "calendar": 1,
+          "oneThingToRead": true
+        },
+        "disclosure": [
+          "The watchlist is built from the largest holdings of four reference ETFs: the VanEck Uranium and Nuclear ETF (NLR), the State Street Energy Select Sector SPDR ETF (XLE), the Sprott Critical Materials ETF (SETM) and the Global X Defense Tech ETF (SHLD). The author holds European-listed ETFs in uranium, critical minerals and defense (none in oil) and may therefore indirectly own some of the companies mentioned; see our Disclosure policy. This issue mentions Cameco, Exxon Mobil, among the largest holdings of NLR and XLE.",
+          "Sources: official publications (U.S. government agencies, regulators, the IAEA) and the specialist press, never social media. Every item links to its source, and software checks each figure and quote against it.",
+          "Metals & Machines publishes general research for informational purposes only. This is not personalized investment advice. Do your own research and consult a licensed advisor before making investment decisions."
+        ]
+      }
+    },
+    {
+      "no": 4,
+      "date": "2026-12-06",
+      "time": "09:00",
+      "title": "New US uranium mine starts; tanker claims test oil markets",
+      "photo": {
+        "src": "assets/img/issues/2026-12-06.jpg",
+        "alt": "The central processing plant of a uranium in-situ recovery site",
+        "caption": "File photo: The central processing plant of a uranium in-situ recovery site.",
+        "credit": "U.S. Nuclear Regulatory Commission, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Central_Processing_Plant_at_a_uranium_in-situ_recovery_site_(14492257058).jpg"
+      },
+      "lines": [
+        {
+          "sector": "Uranium",
+          "mark": "🟢",
+          "text": "enCore Energy began injecting oxygen at its Upper Spring Creek in-situ recovery wellfield in Texas on 1 December, while the NRC issued the first commercial laser enrichment licence in more than a decade."
+        },
+        {
+          "sector": "Oil",
+          "mark": "⚫",
+          "text": "Iran's Revolutionary Guards claimed six tankers struck mines near the Strait of Hormuz in four days without naming any ship, and about 40 countries met in Paris to discuss sanctions on tankers supplying fuel to Russia."
+        },
+        {
+          "sector": "Mining",
+          "mark": "🟠",
+          "text": "The Democratic Republic of Congo's cobalt export suspension took effect on Monday, and Chile's environmental regulator ordered Anglo American to cut discharges from its Los Bronces copper mine."
+        },
+        {
+          "sector": "Defense & AI",
+          "mark": "🟣",
+          "text": "NATO's cyberdefense spending has risen tenfold, and the UK added $2.9B to the Ajax armored vehicle program while a review found no evidence leaders concealed safety concerns."
+        }
+      ],
+      "pro": "This week's Pro deep dives cover the first commercial laser enrichment licence, the gap between Iran's tanker claims and verified attacks, the Congo cobalt suspension, and the UK's Ajax funding and safety findings.",
+      "added": "2026-12-16",
+      "page": {
+        "slug": "weekly-4",
+        "legend": "🔴 major · 🟠 important · 🟡 worth knowing · ⚪ background",
+        "deepDives": [
+          {
+            "marks": "🟠 ⚛️",
+            "sector": "Uranium",
+            "title": "NRC grants first commercial laser enrichment licence in over a decade",
+            "excerpt": "The Nuclear Regulatory Commission issued Global Laser Enrichment a licence for the Paducah Laser Enrichment Facility, its first authorisation for a new commercial uranium enrichment facility in more than a decade. The review took 16 months, two months ahead of schedule.",
+            "more": true,
+            "sources": [
+              {
+                "title": "NRC issues licence for world's first commercial laser enrichment plant",
+                "url": "https://www.world-nuclear-news.org/articles/nrc-issues-licence-for-worlds-first-commercial-laser-enrichment-plant"
+              }
+            ]
+          },
+          {
+            "marks": "🔴 🛢️",
+            "sector": "Oil",
+            "title": "Iran's tanker mine claims go unverified as Paris talks target Russia's shadow fleet",
+            "excerpt": "Iran's Revolutionary Guards claimed Friday that three oil tankers struck naval mines in the Strait of Hormuz overnight, after a similar claim on Tuesday. No ship names, flag states or owners were given, and Reuters and the Associated Press could not independently verify the incidents.",
+            "more": true,
+            "sources": [
+              {
+                "title": "Iran Claims Three More Tankers Hit Mines in Hormuz",
+                "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Claims-Three-More-Tankers-Hit-Mines-in-Hormuz.html"
+              },
+              {
+                "title": "Europe Targets Fuel Supply to Russia in Meeting on Shadow Fleet Deterrence",
+                "url": "https://oilprice.com/Latest-Energy-News/World-News/Europe-Targets-Fuel-Supply-to-Russia-in-Meeting-on-Shadow-Fleet-Deterrence.html"
+              }
+            ]
+          },
+          {
+            "marks": "🔴 ⛏️",
+            "sector": "Mining",
+            "title": "Congo cobalt export suspension takes effect",
+            "excerpt": "Artisanal cobalt miners in the Democratic Republic of Congo said a government suspension of cobalt exports that took effect on Monday could make it harder to sell their ore. Many are already excluded from official supply chains, and others complain of payment delays.",
+            "more": true,
+            "sources": [
+              {
+                "title": "Congo artisanal cobalt miners fear deeper hardship after export ban takes effect",
+                "url": "https://www.miningweekly.com/article/congo-artisanal-cobalt-miners-fear-deeper-hardship-after-export-ban-takes-effect-2026-12-02"
+              }
+            ]
+          },
+          {
+            "marks": "🟠 🛡️",
+            "sector": "Defense & AI",
+            "title": "UK adds $2.9B to Ajax program and clears leaders on safety",
+            "excerpt": "The UK is putting an extra $2.9B into the troubled Ajax armored vehicle program. The Simcock Review found no evidence that leaders knowingly or consciously concealed safety concerns from Ministers or senior management, according to Luke Pollard, UK Minister for Defense Readiness and Industry.",
+            "more": false,
+            "sources": [
+              {
+                "title": "UK pumps extra $2.9B into troubled Ajax program, clears leaders of hiding safety problems",
+                "url": "https://breakingdefense.com/2026/11/uk-pumps-extra-2-9b-into-troubled-ajax-program-clears-leaders-of-hiding-safety-problems/"
+              }
+            ]
+          }
+        ],
+        "locked": {
+          "analysis": 4,
+          "watchlist": 16,
+          "calendar": 0,
+          "oneThingToRead": true
+        },
+        "disclosure": [
+          "The watchlist is built from the largest holdings of four reference ETFs: the VanEck Uranium and Nuclear ETF (NLR), the State Street Energy Select Sector SPDR ETF (XLE), the Sprott Critical Materials ETF (SETM) and the Global X Defense Tech ETF (SHLD). The author holds European-listed ETFs in uranium, critical minerals and defense (none in oil) and may therefore indirectly own some of the companies mentioned; see our Disclosure policy. This issue mentions Cameco, among the largest holdings of NLR.",
+          "Sources: official publications (U.S. government agencies, regulators, the IAEA) and the specialist press, never social media. Every item links to its source, and software checks each figure and quote against it.",
+          "Metals & Machines publishes general research for informational purposes only. This is not personalized investment advice. Do your own research and consult a licensed advisor before making investment decisions."
+        ]
+      }
+    },
     {
       "no": 3,
       "date": "2026-11-29",
