@@ -938,22 +938,21 @@
     root.innerHTML =
       '<div class="mm-chat-panel" id="mm-chat-panel" role="dialog" aria-label="Chat with Mack, the Metals &amp; Machines assistant" hidden>' +
         '<div class="mm-chat-head">' +
-          '<span class="mm-chat-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3.2"/></svg></span>' +
+          '<span class="mm-chat-orb mm-chat-avatar" aria-hidden="true"><svg class="mm-chat-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z"/><path d="M18.5 2.5c.2 1.3.9 2 2.2 2.2-1.3.2-2 .9-2.2 2.2-.2-1.3-.9-2-2.2-2.2 1.3-.2 2-.9 2.2-2.2z"/></svg></span>' +
           '<div class="mm-chat-title"><strong>Mack</strong><span>Metals &amp; Machines assistant</span></div>' +
           '<button type="button" class="mm-chat-close" aria-label="Close the chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
         '</div>' +
         '<div class="mm-chat-log" role="log" aria-live="polite"></div>' +
         '<form class="mm-chat-form">' +
           '<label class="mm-chat-sr" for="mm-chat-input">Your message</label>' +
-          '<textarea id="mm-chat-input" rows="1" maxlength="' + CHAT_MAX_LEN + '" placeholder="Ask about uranium, copper, defense tech…" autocomplete="off"></textarea>' +
+          '<textarea id="mm-chat-input" rows="1" maxlength="' + CHAT_MAX_LEN + '" placeholder="Ask Mack a question…" autocomplete="off"></textarea>' +
           '<button type="submit" class="mm-chat-send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>' +
         '</form>' +
         '<p class="mm-chat-note">Research &amp; education only. Not financial advice.</p>' +
       '</div>' +
       '<button type="button" class="mm-chat-launch" aria-controls="mm-chat-panel" aria-expanded="false">' +
-        '<svg class="mm-chat-ico-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 9.5h.01M12 9.5h.01M15.5 9.5h.01"/></svg>' +
-        '<svg class="mm-chat-ico-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
-        '<span class="mm-chat-label">Talk to our chatbot</span>' +
+        '<span class="mm-chat-orb" aria-hidden="true"><svg class="mm-chat-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z"/><path d="M18.5 2.5c.2 1.3.9 2 2.2 2.2-1.3.2-2 .9-2.2 2.2-.2-1.3-.9-2-2.2-2.2 1.3-.2 2-.9 2.2-2.2z"/></svg><svg class="mm-chat-ico-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>' +
+        '<span class="mm-chat-text"><span class="mm-chat-label">Talk to our chatbot</span><span class="mm-chat-sub">Mack · AI assistant</span></span>' +
       '</button>';
     document.body.appendChild(root);
 
