@@ -1418,6 +1418,23 @@ h2 em { font-style: italic; color: var(--accent-soft); }
   transition: transform .35s var(--ease), box-shadow .35s var(--ease);
 }
 .mm-chat-launch:hover { transform: translateY(-2px); box-shadow: 0 22px 50px -18px var(--shadow-deep), 0 0 44px -12px var(--accent-glow); }
+
+/* A bright line runs round the button's edge (::before), with a soft glow following it just outside (::after).
+   The angle is animated through @property; browsers without it show a still highlight instead. */
+@property --mm-orbit { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.mm-chat-launch::before, .mm-chat-launch::after {
+  content: ""; position: absolute; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--mm-orbit), transparent 0 60%, color-mix(in srgb, var(--accent) 70%, transparent) 72%, var(--accent-soft) 80%, #fff 83%, var(--accent-soft) 86%, transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: mm-chat-orbit 3.2s linear infinite;
+}
+.mm-chat-launch::before { inset: -1px; padding: 2px; }
+.mm-chat-launch::after { inset: -7px; padding: 6px; filter: blur(5px); opacity: .9; }
+.mm-chat-launch:hover::before, .mm-chat-launch:hover::after { animation-duration: 1.8s; }
+@keyframes mm-chat-orbit { to { --mm-orbit: 360deg; } }
+.mm-chat.is-open .mm-chat-launch::before, .mm-chat.is-open .mm-chat-launch::after { display: none; }
+.mm-chat-launch .mm-chat-orb::before { display: none; }
 .mm-chat-launch:focus-visible, .mm-chat-close:focus-visible, .mm-chat-send:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* The orb: a copper sphere with an AI sparkle, a slow light ring turning round it and a green "online" dot. */
