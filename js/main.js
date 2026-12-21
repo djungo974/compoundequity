@@ -877,7 +877,10 @@
     const update = () => {
       const h = window.innerHeight;
       const blocked = blockers.some((el) => { const r = el.getBoundingClientRect(); return r.top < h && r.bottom > 0; });
-      bar.classList.toggle("is-shown", window.scrollY > h * 0.8 && !blocked);
+      const shown = window.scrollY > h * 0.8 && !blocked;
+      bar.classList.toggle("is-shown", shown);
+      // The chat button (initChatbot) rises above the bar while it is on screen.
+      document.documentElement.classList.toggle("has-mobile-cta", shown);
     };
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
@@ -904,6 +907,157 @@
       box.appendChild(fig);
     });
     section.hidden = false;
+  }
+
+  // Mack, the site chatbot (founder, 2026-12-21): a round button at the bottom right of every page opens a small chat
+  // window. Messages go straight to the "Website Chat" trigger of our n8n workflow, which only accepts this domain.
+  // Text from the bot is inserted as plain text (links are built as elements), never as HTML. The conversation is kept
+  // for this browser tab (sessionStorage) so it follows the visitor from page to page, and is gone when the tab closes.
+  const CHAT_URL = "https://n8n.srv822151.hstgr.cloud/webhook/6b660d9f-d793-40fc-b3c6-ccd902c3db03/chat";
+  const CHAT_KEY = "mm-chat";
+  const CHAT_MAX_LEN = 500;
+  const CHAT_MAX_TURNS = 40;
+  const CHAT_HELLO = "Hey there! I'm Mack 👋 I love talking energy, critical minerals and defense tech, and how they all connect. I can also tell you what Metals & Machines covers and which plan fits you. What's on your mind?";
+
+  function initChatbot() {
+    if (!window.fetch || document.querySelector(".mm-chat")) return;
+
+    function load() {
+      try {
+        const s = JSON.parse(sessionStorage.getItem(CHAT_KEY) || "null");
+        if (s && typeof s.id === "string" && Array.isArray(s.log)) return s;
+      } catch (e) { /* storage blocked or damaged: start fresh */ }
+      const id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "s" + Date.now().toString(36) + Math.random().toString(36).slice(2);
+      return { id, log: [], open: false };
+    }
+    const state = load();
+    const save = () => { try { sessionStorage.setItem(CHAT_KEY, JSON.stringify(state)); } catch (e) { /* not kept: fine */ } };
+
+    const root = document.createElement("div");
+    root.className = "mm-chat";
+    root.innerHTML =
+      '<div class="mm-chat-panel" id="mm-chat-panel" role="dialog" aria-label="Chat with Mack, the Metals &amp; Machines assistant" hidden>' +
+        '<div class="mm-chat-head">' +
+          '<span class="mm-chat-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3.2"/></svg></span>' +
+          '<div class="mm-chat-title"><strong>Mack</strong><span>Metals &amp; Machines assistant</span></div>' +
+          '<button type="button" class="mm-chat-close" aria-label="Close the chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+        '</div>' +
+        '<div class="mm-chat-log" role="log" aria-live="polite"></div>' +
+        '<form class="mm-chat-form">' +
+          '<label class="mm-chat-sr" for="mm-chat-input">Your message</label>' +
+          '<textarea id="mm-chat-input" rows="1" maxlength="' + CHAT_MAX_LEN + '" placeholder="Ask about uranium, copper, defense tech…" autocomplete="off"></textarea>' +
+          '<button type="submit" class="mm-chat-send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>' +
+        '</form>' +
+        '<p class="mm-chat-note">Research &amp; education only. Not financial advice.</p>' +
+      '</div>' +
+      '<button type="button" class="mm-chat-launch" aria-controls="mm-chat-panel" aria-expanded="false">' +
+        '<svg class="mm-chat-ico-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 9.5h.01M12 9.5h.01M15.5 9.5h.01"/></svg>' +
+        '<svg class="mm-chat-ico-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+        '<span class="mm-chat-label">Talk to our chatbot</span>' +
+      '</button>';
+    document.body.appendChild(root);
+
+    const panel = root.querySelector(".mm-chat-panel");
+    const log = root.querySelector(".mm-chat-log");
+    const form = root.querySelector(".mm-chat-form");
+    const input = root.querySelector("textarea");
+    const send = root.querySelector(".mm-chat-send");
+    const launch = root.querySelector(".mm-chat-launch");
+
+    // Plain text with clickable https links; markdown stars and hashes the model may add are dropped.
+    function fill(el, text) {
+      const clean = String(text).replace(/\*\*|__/g, "").replace(/^#{1,6}\s+/gm, "");
+      const parts = clean.split(/(https:\/\/[^\s<>()"]+[^\s<>()".,!?;:])/g);
+      parts.forEach((p, i) => {
+        if (i % 2 === 1) {
+          const a = document.createElement("a");
+          a.href = p; a.textContent = p.replace(/^https:\/\/(www\.)?/, "");
+          if (!/^https:\/\/(www\.)?metalsandmachines\.com/.test(p)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+          el.appendChild(a);
+        } else if (p) {
+          el.appendChild(document.createTextNode(p));
+        }
+      });
+    }
+    function bubble(who, text) {
+      const el = document.createElement("div");
+      el.className = "mm-chat-msg is-" + who;
+      fill(el, text);
+      log.appendChild(el);
+      log.scrollTop = log.scrollHeight;
+      return el;
+    }
+    function render() {
+      log.textContent = "";
+      bubble("bot", CHAT_HELLO);
+      state.log.forEach((m) => bubble(m.who, m.text));
+    }
+
+    function setOpen(open) {
+      state.open = open;
+      panel.hidden = !open;
+      root.classList.toggle("is-open", open);
+      launch.setAttribute("aria-expanded", String(open));
+      launch.setAttribute("aria-label", open ? "Close the chat" : "Talk to our chatbot");
+      if (open) { log.scrollTop = log.scrollHeight; if (window.matchMedia("(hover: hover)").matches) input.focus(); }
+      save();
+    }
+    launch.addEventListener("click", () => setOpen(!state.open));
+    root.querySelector(".mm-chat-close").addEventListener("click", () => { setOpen(false); launch.focus(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.open) { setOpen(false); launch.focus(); } });
+
+    const grow = () => { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 120) + "px"; };
+    input.addEventListener("input", grow);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit", { cancelable: true })); }
+    });
+
+    let busy = false;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = input.value.trim().slice(0, CHAT_MAX_LEN);
+      if (!text || busy) return;
+      if (state.log.filter((m) => m.who === "me").length >= CHAT_MAX_TURNS) {
+        bubble("bot", "That's a lot of great questions for one visit! For anything else, write to us at contact@metalsandmachines.com, or see the plans on https://metalsandmachines.com/pricing.html");
+        return;
+      }
+      input.value = ""; grow();
+      bubble("me", text);
+      state.log.push({ who: "me", text }); save();
+      busy = true; send.disabled = true;
+      const typing = document.createElement("div");
+      typing.className = "mm-chat-msg is-bot is-typing";
+      typing.setAttribute("aria-label", "Mack is typing");
+      typing.innerHTML = "<span></span><span></span><span></span>";
+      log.appendChild(typing); log.scrollTop = log.scrollHeight;
+
+      const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 45000) : null;
+      fetch(CHAT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "sendMessage", sessionId: state.id, chatInput: text }),
+        signal: ctrl ? ctrl.signal : undefined,
+      })
+        .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+        .then((raw) => {
+          let reply = raw;
+          try { const j = JSON.parse(raw); const o = Array.isArray(j) ? j[0] : j; reply = (o && (o.output || o.text || o.message)) || ""; } catch (err) { /* plain text answer */ }
+          reply = String(reply || "").trim();
+          if (!reply) throw new Error("empty");
+          typing.remove();
+          bubble("bot", reply);
+          state.log.push({ who: "bot", text: reply }); save();
+        })
+        .catch(() => {
+          typing.remove();
+          bubble("bot", "Oops, I couldn't connect just now. Please try again in a moment.");
+        })
+        .finally(() => { if (timer) clearTimeout(timer); busy = false; send.disabled = false; });
+    });
+
+    render();
+    if (state.open) setOpen(true);
   }
 
   function markActiveNav() {
@@ -936,6 +1090,7 @@
     initEmailSignup();
     initConfirmEmail();
     initWelcome();
+    initChatbot();
     markActiveNav();
   });
 
